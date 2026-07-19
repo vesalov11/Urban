@@ -273,11 +273,133 @@ h6 {
     order: 1;
   }
 
-  .header .btn-getstarted {
-    order: 2;
-    margin: 0 15px 0 0;
-    padding: 6px 20px;
-  }
+ /* Твоят оригинален бутон (остава непокътнат) */
+.header .btn-getstarted {
+  order: 2;
+  margin: 0 15px 0 0;
+  padding: 6px 20px;
+}
+
+/* Новият бутон - перфектно копие на формата и логиката на оразмеряване */
+.header .button-uiverse {
+  order: 2;
+  margin: 0 15px 0 0;
+  padding: 6px 20px; /* Същият padding като твоя бутон */
+  
+  /* Конфигурация за подсказката (Tooltip) */
+  --tooltip-height: 35px;
+  --tooltip-width: 90px;
+  --gap-between-tooltip-to-button: 18px;
+  --button-color: #222;
+  
+  background: var(--button-color);
+  position: relative;
+  text-align: center;
+  font-family: inherit; /* Взима шрифта на твоя сайт автоматически */
+  transition: background 0.3s;
+  cursor: pointer;
+  display: inline-flex; /* Позволява на бутона да се свива/разпъва правилно спрямо padding-а */
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  vertical-align: middle;
+  box-sizing: border-box;
+  overflow: hidden; /* Крие иконата или текста при превъртане на ховър ефекта */
+  
+  /* Формата (Ако твоят бутон има различен border-radius, промени го тук) */
+  border-radius: 4px; 
+}
+
+/* Скриване на текста и иконата при излизане извън бутона */
+.button-uiverse-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* Общи стилове за текста и иконата вътре в бутона */
+.uiverse-text, 
+.uiverse-icon {
+  color: #fff;
+  transition: transform 0.5s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Първоначална позиция на иконата - скрита под бутона */
+.uiverse-icon {
+  position: absolute;
+  transform: translateY(150%);
+}
+
+/* Ефекти при посочване с мишката (Hover) */
+.header .button-uiverse:hover {
+  background: #333; /* Можеш да смениш с цвета, който твоят бутон ползва при ховър */
+}
+
+/* Текстът се качва нагоре и излиза от бутона */
+.header .button-uiverse:hover .uiverse-text {
+  transform: translateY(-150%);
+}
+
+/* Иконата влиза в центъра на бутона */
+.header .button-uiverse:hover .uiverse-icon {
+  transform: translateY(0);
+}
+
+/* ИЗСКАЧАЩА ПОДСКАЗКА (TOOLTIP) */
+.header .button-uiverse::before {
+  position: absolute;
+  content: attr(data-tooltip);
+  width: var(--tooltip-width);
+  height: var(--tooltip-height);
+  background-color: #555;
+  font-size: 0.9rem;
+  color: #fff;
+  border-radius: .25em;
+  line-height: var(--tooltip-height);
+  bottom: calc(100% + var(--gap-between-tooltip-to-button) + 10px);
+  left: calc(50% - var(--tooltip-width) / 2);
+  z-index: 1000;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.5s ease;
+}
+
+/* Триъгълничето на подсказката */
+.header .button-uiverse::after {
+  position: absolute;
+  content: '';
+  width: 0;
+  height: 0;
+  border: 10px solid transparent;
+  border-top-color: #555;
+  left: calc(50% - 10px);
+  bottom: calc(100% + var(--gap-between-tooltip-to-button) - 10px);
+  z-index: 1000;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.5s ease;
+}
+
+/* Показване на подсказката при ховър */
+.header .button-uiverse:hover::before, 
+.header .button-uiverse:hover::after {
+  opacity: 1;
+  visibility: visible;
+}
+
+.header .button-uiverse:hover::after {
+  bottom: calc(100% + var(--gap-between-tooltip-to-button) - 10px);
+}
+
+.header .button-uiverse:hover::before {
+  bottom: calc(100% + var(--gap-between-tooltip-to-button));
+}
 
   .header .navmenu {
     order: 3;
