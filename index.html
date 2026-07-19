@@ -53,8 +53,158 @@
         <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
       </nav>
 
-      <!-- ТУК Е ЗАМЕНЕНИЯТ БУТОН -->
-      <a class="btn-getstarted" href="#menu">Виж Менюто</a>
+<!-- Контейнер за двата бутона, за да стоят един до друг -->
+<div class="buttons-container">
+  
+  <!-- Твоят оригинален бутон -->
+  <a class="btn-getstarted" href="#menu">Виж Менюто</a>
+
+  <!-- Промененият бутон: вече е линк (<a>), който набира номера при натискане -->
+  <a href="tel:0877705520" data-tooltip="Обади се" class="button-uiverse">
+    <div class="button-uiverse-wrapper">
+      <div class="uiverse-text">Порърай</div>
+      <span class="uiverse-icon">
+        <svg viewBox="0 0 16 16" class="bi bi-cart2" fill="currentColor" height="16" width="16" xmlns="http://www.w3.org/2000/svg">
+          <path d="M0 2.5A.5.5 0 0 1 .5 2H2a.5.5 0 0 1 .485.379L2.89 4H14.5a.5.5 0 0 1 .485.621l-1.5 6A.5.5 0 0 1 13 11H4a.5.5 0 0 1-.485-.379L1.61 3H.5a.5.5 0 0 1-.5-.5zM3.14 5l1.25 5h8.22l1.25-5H3.14zM5 13a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0zm9-1a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0z"></path>
+        </svg>
+      </span>
+    </div>
+  </a>
+
+</div>
+
+<!-- СТИЛОВЕ ЗА БУТОНИТЕ -->
+<style>
+  /* Поравняване на двата бутона един до друг */
+  .buttons-container {
+    display: inline-flex;
+    align-items: center;
+    gap: 15px; /* Разстояние между двата бутона */
+    vertical-align: middle;
+  }
+
+  /* Основен стил на новия бутон */
+  .button-uiverse {
+    --width: 100px;
+    --height: 35px;
+    --tooltip-height: 35px;
+    --tooltip-width: 90px;
+    --gap-between-tooltip-to-button: 18px;
+    --button-color: #222;
+    --tooltip-color: #fff;
+    width: var(--width);
+    height: var(--height);
+    background: var(--button-color);
+    position: relative;
+    text-align: center;
+    border-radius: 0.45em;
+    font-family: "Arial", sans-serif;
+    transition: background 0.3s;
+    cursor: pointer;
+    display: inline-block; /* Осигурява правилния размер за <a> тага */
+    text-decoration: none; /* Премахва долната черта, ако браузърът я добави автоматично */
+  }
+
+  /* Изскачащата подсказка (Tooltip) */
+  .button-uiverse::before {
+    position: absolute;
+    content: attr(data-tooltip);
+    width: var(--tooltip-width);
+    height: var(--tooltip-height);
+    background-color: #555;
+    font-size: 0.9rem;
+    color: #fff;
+    border-radius: .25em;
+    line-height: var(--tooltip-height);
+    bottom: calc(var(--height) + var(--gap-between-tooltip-to-button) + 10px);
+    left: calc(50% - var(--tooltip-width) / 2);
+  }
+
+  /* Малкото триъгълниче под подсказката */
+  .button-uiverse::after {
+    position: absolute;
+    content: '';
+    width: 0;
+    height: 0;
+    border: 10px solid transparent;
+    border-top-color: #555;
+    left: calc(50% - 10px);
+    bottom: calc(100% + var(--gap-between-tooltip-to-button) - 10px);
+  }
+
+  .button-uiverse::after, 
+  .button-uiverse::before {
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.5s;
+  }
+
+  /* Вътрешна обвивка на бутона */
+  .button-uiverse-wrapper, 
+  .uiverse-text, 
+  .uiverse-icon {
+    overflow: hidden;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    left: 0;
+    color: #fff;
+  }
+
+  /* Центриране на текста "Buy Now" */
+  .uiverse-text {
+    top: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: top 0.5s;
+  }
+
+  /* Иконата-количка (скрита най-долу първоначално) */
+  .uiverse-icon {
+    color: #fff;
+    top: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: top 0.5s;
+  }
+
+  .uiverse-icon svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  /* Ефекти при посочване с мишката (Hover) */
+  .button-uiverse:hover {
+    background: #222;
+  }
+
+  /* Текстът отива нагоре и изчезва */
+  .button-uiverse:hover .uiverse-text {
+    top: -100%;
+  }
+
+  /* Количката се качва на мястото на текста */
+  .button-uiverse:hover .uiverse-icon {
+    top: 0;
+  }
+
+  /* Подсказката се появява */
+  .button-uiverse:hover:before, 
+  .button-uiverse:hover:after {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .button-uiverse:hover:after {
+    bottom: calc(var(--height) + var(--gap-between-tooltip-to-button) - 20px);
+  }
+
+  .button-uiverse:hover:before {
+    bottom: calc(var(--height) + var(--gap-between-tooltip-to-button));
+  }
+</style>
 
     </div>
   </header>
