@@ -1,0 +1,2814 @@
+<!DOCTYPE html>
+<html lang="bg" class="">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="c2gp7EszLZT1jFKr9ePmfpz08HibHUOjD1KX4Cxo">
+
+    <!-- Google Consent Mode v2 Default -->
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        
+        
+        // Back from the card payment (Borica) or InfoPay: the bank is not
+        // where the customer came from. Without this GA4 starts a new visit
+        // with the bank as its source and loses the real one; the unwanted
+        // referral list in GA4 did not catch it, because the return passes
+        // through our own callback first.
+        (function () {
+            try {
+                var host = document.referrer ? new URL(document.referrer).hostname : '';
+                if (/(^|\.)borica\.bg$|(^|\.)infopay\.bg$/i.test(host)) {
+                    gtag('set', { 'ignore_referrer': 'true' });
+                }
+            } catch (e) {}
+        })();
+
+        // Initial state
+        (function() {
+            const saved = JSON.parse(localStorage.getItem('cookie_consent') || 'null');
+            
+            // Until the visitor has answered the banner, nothing optional is
+            // allowed. It used to default to granted, which set analytics and
+            // advertising cookies before anyone was asked — the opposite of
+            // what the cookie policy promises.
+            const defaults = {
+                analytics: saved ? !!saved.analytics : false,
+                                    marketing: saved ? !!saved.marketing : false
+                            };
+
+            gtag('consent', 'default', {
+                'ad_storage': defaults.marketing ? 'granted' : 'denied',
+                'ad_user_data': defaults.marketing ? 'granted' : 'denied',
+                'ad_personalization': defaults.marketing ? 'granted' : 'denied',
+                'analytics_storage': defaults.analytics ? 'granted' : 'denied',
+                'wait_for_update': 500
+            });
+            
+            gtag('set', 'ads_data_redaction', !defaults.marketing);
+        })();
+
+            </script>
+
+                <!-- Google Tag Manager (requestIdleCallback for FCP/LCP) -->
+        <script>
+            (function(w,d,s,l,i){
+                w.loadGTM = function() {
+                    if (window.gtmLoaded) return; window.gtmLoaded = true;
+                    w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});
+                    var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';
+                    j.async=true;j.src='/metrics/?id='+i+dl;f.parentNode.insertBefore(j,f);
+                };
+                var idle = function() {
+                    if ('requestIdleCallback' in w) { w.requestIdleCallback(function() { setTimeout(w.loadGTM, 4500); }); }
+                    else { setTimeout(w.loadGTM, 5000); }
+                };
+                if (document.readyState === 'complete') { idle(); }
+                else { w.addEventListener('load', idle); }
+                ['scroll', 'touchstart', 'mouseover', 'keydown'].forEach(function(e) { d.addEventListener(e, w.loadGTM, {once: true, passive: true}); });
+            })(window,document,'script','dataLayer','GTM-MZSMZHBP');
+        </script>
+    
+    <script>
+        window.dataLayer = window.dataLayer || [];
+                (function () {
+            // A purchase goes to GA4 once per order, even if this page runs
+            // again from the browser's copy (Back, a restored tab). The server
+            // sends it once; this keeps the browser from repeating it.
+            var key = 'ga4_sent_purchases';
+            var sent = [];
+            try { sent = JSON.parse(localStorage.getItem(key) || '[]'); } catch (e) {}
+            var events = [{"event":"view_item","value":12.69,"currency":"EUR","content_name":"Hit Max \u043a\u0430\u0439\u043c\u0430 \u043e\u0442 \u043c\u043b\u044f\u043d\u043e \u043c\u0435\u0441\u043e 100% \u0442\u0435\u043b\u0435\u0448\u043a\u043e, \u043e\u0445\u043b\u0430\u0434\u0435\u043d\u043e, \u043d\u0430 \u043a\u0438\u043b\u043e\u0433\u0440\u0430\u043c (1 \u043a\u0433)","content_ids":["400884"],"content_type":"product","ecommerce":{"currency":"EUR","value":12.69,"items":[{"item_id":"400884","item_name":"Hit Max \u043a\u0430\u0439\u043c\u0430 \u043e\u0442 \u043c\u043b\u044f\u043d\u043e \u043c\u0435\u0441\u043e 100% \u0442\u0435\u043b\u0435\u0448\u043a\u043e, \u043e\u0445\u043b\u0430\u0434\u0435\u043d\u043e, \u043d\u0430 \u043a\u0438\u043b\u043e\u0433\u0440\u0430\u043c (1 \u043a\u0433)","affiliation":"Gladen.bg","discount":0,"index":0,"item_brand":"Hit Max","item_category":"\u041a\u0430\u0439\u043c\u0430 \u0438 \u0437\u0430\u0433\u043e\u0442\u043e\u0432\u043a\u0438","price":12.69,"quantity":1}]},"event_id":"vc_b7309977-174e-4b55-9b37-27745d58ca0d"}];
+            events.forEach(function (ev, i) {
+                var tid = ev && ev.event === 'purchase' && ev.ecommerce ? String(ev.ecommerce.transaction_id || '') : '';
+                if (tid && sent.indexOf(tid) !== -1) {
+                    return;
+                }
+                // The empty ecommerce object that precedes a skipped purchase is dropped too.
+                var next = events[i + 1];
+                if (ev && ev.ecommerce === null && !ev.event && next && next.event === 'purchase' && next.ecommerce
+                    && sent.indexOf(String(next.ecommerce.transaction_id || '')) !== -1) {
+                    return;
+                }
+                window.dataLayer.push(ev);
+                if (tid) {
+                    sent.push(tid);
+                    try { localStorage.setItem(key, JSON.stringify(sent.slice(-50))); } catch (e) {}
+                }
+            });
+        })();
+    </script>
+
+    <title>Hit Max кайма от мляно месо 100% телешко, охладено, на килограм (1 кг) - Hit Max | Gladen.bg</title>
+    
+    <meta name="title" content="Hit Max кайма от мляно месо 100% телешко, охладено, на килограм (1 кг) - Hit Max | Gladen.bg">
+    
+            <meta name="description" content="Купете Hit Max кайма от мляно месо 100% телешко, охладено, на килограм (1 кг) на цена от 12.69 € в Gladen.bg. Бърза доставка и гарантирано качество.">
+    
+        <meta name="robots" content="max-image-preview:large">
+
+    
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "OnlineStore",
+        "name": "Gladen.bg",
+        "alternateName": "Гладен.бг",
+        "url": "https://gladen.bg",
+        "logo": "https://gladen.bg/logo.png",
+        "description": "Онлайн супермаркет за хранителни стоки с доставка до вратата. Пресни плодове, зеленчуци, месо, млечни продукти и хиляди други артикули.",
+        "email": "shop@gladen.bg",
+        "foundingDate": "2020-05-13",
+        "legalName": "Уеб Медиа Груп АД",
+        "taxID": "131387286",
+        "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "ул. Фредерик Жолио Кюри 20",
+            "addressLocality": "София",
+            "addressRegion": "София-град",
+            "postalCode": "1113",
+            "addressCountry": "BG"
+        },
+        "contactPoint": {
+            "@type": "ContactPoint",
+            "contactType": "Customer Service",
+            "email": "shop@gladen.bg"
+        },
+        "sameAs": [
+            "https://www.facebook.com/shop.gladen",
+            "https://www.instagram.com/gladen.bg/"
+        ],
+        "hasMerchantReturnPolicy": {
+            "@type": "MerchantReturnPolicy",
+            "applicableCountry": "BG",
+            "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+            "merchantReturnDays": 14,
+            "returnMethod": "https://schema.org/ReturnByMail",
+            "returnFees": "https://schema.org/ReturnShippingFees",
+            "returnShippingFeesAmount": {
+                "@type": "MonetaryAmount",
+                "value": 2.80,
+                "currency": "EUR"
+            },
+            "refundType": "https://schema.org/FullRefund"
+        }
+    }
+    </script>
+
+    <link rel="canonical" href="https://gladen.bg/product/hit-max-mlyano-meso-100-teleshko-ohladeno">
+    
+    
+    
+    <meta property="og:type" content="product">
+    <meta property="og:title" content="Hit Max кайма от мляно месо 100% телешко, охладено, на килограм (1 кг) - Hit Max | Gladen.bg">
+    <meta property="og:description" content="Купете Hit Max кайма от мляно месо 100% телешко, охладено, на килограм (1 кг) на цена от 12.69 € в Gladen.bg. Бърза доставка и гарантирано качество.">
+    <meta property="og:url" content="https://gladen.bg/product/hit-max-mlyano-meso-100-teleshko-ohladeno">
+    
+    
+    <meta property="og:image" content="https://gladen.bg/social-sharing/product/41711/share-image">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:site_name" content="Gladen.bg">
+    <meta property="og:locale" content="bg_BG">
+    
+
+    
+        <meta property="product:price:amount" content="12.69">
+    <meta property="product:price:currency" content="EUR">
+    <meta property="product:availability" content="in stock">
+            <meta property="product:brand" content="Hit Max">
+    
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Hit Max кайма от мляно месо 100% телешко, охладено, на килограм (1 кг) - Hit Max | Gladen.bg">
+    <meta name="twitter:description" content="Купете Hit Max кайма от мляно месо 100% телешко, охладено, на килограм (1 кг) на цена от 12.69 € в Gladen.bg. Бърза доставка и гарантирано качество.">
+    <meta name="twitter:image" content="https://gladen.bg/social-sharing/product/41711/share-image">
+    <meta name="twitter:site" content="@shopgladenbg">
+
+    <meta name="theme-color" content="#8bc53f">
+    <meta name="mobile-web-app-capable" content="yes">
+    <link rel="apple-touch-icon" href="https://gladen.bg/icon.png">
+
+    <!-- Preconnect third-party origins -->
+    <link rel="dns-prefetch" href="https://eadsrv.com">
+    
+    <link rel="preconnect" href="https://eadsrv.com">
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <link rel="dns-prefetch" href="https://www.googletagmanager.com">
+
+    <!-- Fonts -->
+    
+    <link rel="preload" href="https://gladen.bg/build/assets/inter-v20-cyrillic_latin-regular-C_DEjFmn.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="https://gladen.bg/build/assets/inter-v20-cyrillic_latin-500-BOsU2yrk.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="https://gladen.bg/build/assets/inter-v20-cyrillic_latin-600-C7BJIm-p.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="https://gladen.bg/build/assets/inter-v20-cyrillic_latin-700-BkD5pCWO.woff2" as="font" type="font/woff2" crossorigin>
+
+    <!-- Critical CSS (Inlined for < 1s FCP) -->
+    <style>
+        @font-face {
+            font-family: 'Inter';
+            src: url('https://gladen.bg/build/assets/inter-v20-cyrillic_latin-regular-C_DEjFmn.woff2') format('woff2');
+            font-weight: 400; font-style: normal; font-display: swap;
+        }
+        @font-face {
+            font-family: 'Inter';
+            src: url('https://gladen.bg/build/assets/inter-v20-cyrillic_latin-500-BOsU2yrk.woff2') format('woff2');
+            font-weight: 500; font-style: normal; font-display: swap;
+        }
+        @font-face {
+            font-family: 'Inter';
+            src: url('https://gladen.bg/build/assets/inter-v20-cyrillic_latin-600-C7BJIm-p.woff2') format('woff2');
+            font-weight: 600; font-style: normal; font-display: swap;
+        }
+        @font-face {
+            font-family: 'Inter';
+            src: url('https://gladen.bg/build/assets/inter-v20-cyrillic_latin-700-BkD5pCWO.woff2') format('woff2');
+            font-weight: 700; font-style: normal; font-display: swap;
+        }
+        /* Arial re-measured to Inter's metrics, so the brief moment before the
+           woff2 lands takes up the same space and the swap moves nothing. */
+        @font-face {
+            font-family: 'Inter Fallback';
+            src: local('Arial'), local('Helvetica'), local('Liberation Sans');
+            ascent-override: 90.49%; descent-override: 22.56%;
+            line-gap-override: 0%; size-adjust: 107.06%;
+        }
+        /* Critical Boot CSS - Inlined in shop.blade.php */
+
+/* ---- Critical Nav Layout (prevents white-gap FOUC before header-nav.css loads) ---- */
+/* Mobile default: drawer hidden off-screen */
+.header-nav {
+    position: fixed;
+    top: 0; left: 0;
+    width: 80%; max-width: 340px;
+    height: 100dvh;
+    background-color: #ffffff;
+    z-index: 999;
+    transform: translateX(-100%);
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+}
+/* Desktop: convert to inline nav bar — takes real height in flow */
+@media (min-width: 1366px) {
+    .header-nav {
+        position: static;
+        width: auto; max-width: none;
+        height: auto;
+        transform: none !important;
+        overflow: visible;
+        display: block !important;
+        visibility: visible !important;
+        flex-direction: row;
+    }
+}
+/* Nav list: horizontal on desktop */
+.nav-list {
+    display: flex;
+    flex-direction: column;
+    list-style: none;
+    padding: 0.5rem 0;
+    gap: 4px;
+    margin: 0;
+}
+@media (min-width: 1366px) {
+    .nav-list {
+        flex-direction: row;
+        gap: 8px;
+        padding: 8px 0;
+    }
+}
+/* Nav links: basic visible state */
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 18px;
+    color: #374151;
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-decoration: none;
+    border-radius: 12px;
+    position: relative;
+}
+/* Nav items visible immediately (animation handled by deferred CSS) */
+.nav-item { opacity: 1; }
+
+:root {
+    --color-primary: #8bc53f;
+    --color-primary-dark: #76a835;
+    --color-primary-light: #9dce5d;
+    --color-secondary: #f6921e;
+    --color-accent: #f6921e;
+    --color-white: #ffffff;
+    --color-black: #000000;
+    --color-gray-50: #f9fafb;
+    --color-gray-100: #f3f4f6;
+    --color-gray-200: #e5e7eb;
+    --color-gray-400: #9ca3af;
+    --color-gray-700: #374151;
+    --color-gray-900: #111827;
+    --spacing-xs: 0.25rem;
+    --spacing-sm: 0.5rem;
+    --spacing-md: 1rem;
+    --spacing-lg: 1.5rem;
+    --font-family: 'Inter', 'Inter Fallback', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-size-xs: 0.75rem;
+    --font-size-sm: 0.875rem;
+    --font-size-base: 1rem;
+    --font-size-xl: 1.25rem;
+    --radius-md: 0.375rem;
+    --radius-lg: 0.5rem;
+    --radius-full: 9999px;
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --z-header: 1000;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-family);
+    font-size: var(--font-size-base);
+    line-height: 1.5;
+    color: var(--color-gray-900);
+    background-color: var(--color-gray-50);
+    -webkit-font-smoothing: antialiased;
+}
+
+main {
+    flex: 1;
+    width: 100%;
+    margin-top: 20px;
+}
+
+@media (max-width: 767px) {
+    main {
+        margin-top: 8px;
+    }
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+[x-cloak] {
+    display: none !important;
+}
+
+/* Gladnik's reward-box modal used to sit in the layout of every page — a
+   fixed, full-screen flex box with a 12px backdrop blur, hidden from sight
+   only by opacity. Its own stylesheet is pulled in from the assistant partial
+   at the end of <body>, so between paint and that file arriving it showed at
+   full strength over the whole page: a flicker of a millisecond or two, late
+   enough (~1.8 s in) not to read as ordinary unstyled content.
+
+   Taken out of the layout entirely instead. This file is inlined in <head>,
+   so the rule holds from the first byte; #gladnik-modal.open is (1,1,0)
+   against this (1,0,0) and still wins when the script opens it. */
+#gladnik-modal {
+    display: none;
+}
+
+.container,
+.content-wrapper {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 16px;
+}
+
+@media (max-width: 767px) {
+
+    .container,
+    .content-wrapper {
+        padding: 0 8px;
+    }
+}
+
+.shop-header {
+    position: sticky;
+    top: 0;
+    background-color: var(--color-white);
+    z-index: var(--z-header);
+    box-shadow: var(--shadow-md);
+}
+
+.header-top {
+    position: relative;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    color: var(--color-white);
+    padding: 8px 0;
+    font-size: var(--font-size-xs);
+    text-align: center;
+    min-height: 32px;
+}
+
+.header-main {
+    padding: var(--spacing-md) 0;
+    position: relative;
+}
+
+.header-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-sm);
+}
+
+@media (max-width: 767px) {
+    .header-content {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .header-logo {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .header-actions {
+        flex-shrink: 0;
+    }
+}
+
+.header-logo {
+    display: flex;
+    align-items: center;
+    font-weight: 700;
+}
+
+.header-logo img {
+    height: 40px;
+    width: auto;
+}
+
+@media (max-width: 767px) {
+    .header-logo img {
+        height: 50px;
+    }
+}
+
+@media (max-width: 410px) {
+    .header-logo img {
+        height: 40px;
+    }
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.header-cart-pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+    padding: 8px 14px;
+    border-radius: var(--radius-lg);
+    color: white;
+    min-width: 120px;
+    height: 40px;
+}
+
+@media (max-width: 480px) {
+    .header-cart-pill {
+        padding: 8px 12px;
+        gap: 8px;
+        min-width: auto;
+    }
+}
+
+@media (max-width: 410px) {
+    .header-cart-pill {
+        padding: 6px 8px;
+        min-width: auto;
+    }
+
+    .cart-pill-totals {
+        display: none !important;
+    }
+}
+
+.cart-pill-totals {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+    margin-left: auto;
+    min-width: 58px;
+}
+
+.cart-total-value {
+    font-size: 13px;
+    font-weight: 700;
+    color: white;
+    white-space: nowrap;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+}
+
+.search-form {
+    display: flex;
+    align-items: stretch;
+    background: var(--color-gray-50);
+    border: 1px solid var(--color-gray-200);
+    border-radius: var(--radius-full);
+}
+
+@media (min-width: 768px) {
+    .header-search {
+        flex: 1;
+        order: 0;
+        max-width: 600px;
+        margin: 0 var(--spacing-lg);
+    }
+
+    .header-logo img {
+        height: 45px;
+    }
+}
+
+.header-search {
+    width: 100%;
+    order: 10;
+    padding: var(--spacing-sm) var(--spacing-md);
+    border-top: 1px solid var(--color-gray-100);
+    border-bottom: 1px solid var(--color-gray-200);
+}
+
+@media (max-width: 767px) {
+    .header-search {
+        padding: 4px 4px 8px;
+        border-top: none;
+    }
+}
+
+@media (min-width: 768px) {
+    .header-search {
+        padding: 0;
+        border: none;
+    }
+}
+
+    </style>
+
+    <!-- Main Styles (Blocking - eliminates FOUC) -->
+            <link rel="stylesheet" href="https://gladen.bg/build/assets/shop-CYm5UiS9.css">
+    
+    <!-- Component Styles: blocking for above-fold, deferred for interactive-only -->
+    <link rel="stylesheet" href="https://gladen.bg/build/assets/search-suggestions-CK4W-GlB.css" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="https://gladen.bg/build/assets/shop-deferred-D6aQaaXh.css" media="print" onload="this.media='all'">
+    <link rel="stylesheet" id="cookie-consent-css" href="https://gladen.bg/build/assets/cookie-consent-D6ZwZ31x.css" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="https://gladen.bg/build/assets/push-notifications-G_rWCezY.css" media="print" onload="this.media='all'">
+    
+    
+
+    <!-- Alpine.js -->
+    <!-- Alpine.js is loaded via app.js -->
+    
+            <link rel="preload" as="image" href="https://gladen.bg/storage/products/8bc6bf4430e3c4ec372e0c2a09d78854a3ac77b706bd6292c51233fcf51236dd_500.jpg" 
+              imagesrcset="https://gladen.bg/storage/products/8bc6bf4430e3c4ec372e0c2a09d78854a3ac77b706bd6292c51233fcf51236dd_250.webp 250w, https://gladen.bg/storage/products/8bc6bf4430e3c4ec372e0c2a09d78854a3ac77b706bd6292c51233fcf51236dd_380.webp 380w, https://gladen.bg/storage/products/8bc6bf4430e3c4ec372e0c2a09d78854a3ac77b706bd6292c51233fcf51236dd_500.webp 500w, https://gladen.bg/storage/products/8bc6bf4430e3c4ec372e0c2a09d78854a3ac77b706bd6292c51233fcf51236dd_750.webp 750w" 
+              imagesizes="(max-width: 767px) 100vw, 400px"
+              fetchpriority="high">
+        <script type="application/ld+json">
+    {
+      "@context": "https://schema.org/",
+      "@type": "Product",
+      "name": "Hit Max кайма от мляно месо 100% телешко, охладено, на килограм (1 кг)",
+      "image": [
+                      "https://gladen.bg/storage/products/8bc6bf4430e3c4ec372e0c2a09d78854a3ac77b706bd6292c51233fcf51236dd.webp"
+              ],
+      "description": "Купете Hit Max кайма от мляно месо 100% телешко, охладено, на килограм (1 кг) на цена от 12.69 € в Gladen.bg. Бърза доставка и гарантирано качество.",
+      "sku": "",
+      "brand": {
+        "@type": "Brand",
+        "name": "Hit Max"
+      },
+            "offers": {
+        "@type": "Offer",
+        "url": "https://gladen.bg/product/hit-max-mlyano-meso-100-teleshko-ohladeno",
+        "priceCurrency": "EUR",
+        "price": "12.69",
+        "availability": "https://schema.org/InStock",
+        "itemCondition": "https://schema.org/NewCondition",
+        "shippingDetails": {
+          "@type": "OfferShippingDetails",
+          "shippingRate": {
+            "@type": "MonetaryAmount",
+            "value": 2.80,
+            "currency": "EUR"
+          },
+          "shippingDestination": {
+            "@type": "DefinedRegion",
+            "addressCountry": "BG"
+          },
+          "deliveryTime": {
+            "@type": "ShippingDeliveryTime",
+            "handlingTime": {
+              "@type": "QuantitativeValue",
+              "minValue": 0,
+              "maxValue": 0,
+              "unitCode": "DAY"
+            },
+            "transitTime": {
+              "@type": "QuantitativeValue",
+              "minValue": 0,
+              "maxValue": 5,
+              "unitCode": "DAY"
+            }
+          }
+        },
+        "hasMerchantReturnPolicy": {
+          "@type": "MerchantReturnPolicy",
+          "applicableCountry": "BG",
+          "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+          "merchantReturnDays": 14,
+          "returnMethod": "https://schema.org/ReturnByMail",
+          "returnFees": "https://schema.org/ReturnShippingFees",
+          "returnShippingFeesAmount": {
+            "@type": "MonetaryAmount",
+            "value": 2.80,
+            "currency": "EUR"
+          },
+          "refundType": "https://schema.org/FullRefund"
+        }
+      }
+    }
+    </script>
+            <script type="application/ld+json">
+    {
+      "@context": "https://schema.org/",
+      "@type": "NutritionInformation",
+      "name": "Хранителни стойности - Hit Max кайма от мляно месо 100% телешко, охладено, на килограм (1 кг)",
+      "servingSize": "100 г"
+            ,"calories": "143 calories"
+            ,"fatContent": "7 г"
+            ,"saturatedFatContent": "3 г"
+            ,"carbohydrateContent": "0 г"
+            ,"sugarContent": "0 г"
+            ,"proteinContent": "20 г"
+            ,"sodiumContent": "1 г"
+          }
+    </script>
+            <link rel="stylesheet" href="https://gladen.bg/build/assets/product-CMCU4QwA.css" />    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="/manifest.json">
+
+    
+    <style>
+        /* Loading progress bar - visible on page navigation */
+        html.capacitor-native #cap-loading-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #8BC53F, #F5A623);
+            z-index: 999999;
+            transition: width 0.3s ease;
+            pointer-events: none;
+        }
+        /* Prevent horizontal scroll in native */
+        html.capacitor-native body {
+            overflow-x: hidden;
+            touch-action: manipulation;
+            overscroll-behavior: none;
+        }
+        /* Stabilize sticky header in Capacitor WebView via GPU layer */
+        html.capacitor-native .shop-header {
+            position: sticky !important;
+            top: 0 !important;
+            z-index: var(--z-header, 1200);
+            will-change: transform;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            transform: translateZ(0);
+        }
+        /* Visible tap feedback on interactive elements */
+        html.capacitor-native a,
+        html.capacitor-native button,
+        html.capacitor-native [role="button"],
+        html.capacitor-native input[type="submit"],
+        html.capacitor-native .product-card,
+        html.capacitor-native .category-card {
+            -webkit-tap-highlight-color: rgba(139, 197, 63, 0.15);
+        }
+        html.capacitor-native a:active,
+        html.capacitor-native button:active,
+        html.capacitor-native [role="button"]:active,
+        html.capacitor-native .product-card:active {
+            transform: scale(0.97);
+            transition: transform 0.08s ease;
+        }
+        /* Fix mobile buy bar: prevent jitter from viewport resizing */
+        @media (max-width: 767px) {
+            html.capacitor-native .add-to-cart-section {
+                will-change: transform;
+                -webkit-backface-visibility: hidden;
+                backface-visibility: hidden;
+                transform: translateZ(0);
+            }
+        }
+    </style>
+<script>window.__ANALYTICS_PAGE_VIEW_ID="769be600-ce1c-4638-9999-dd6d53ec0e3e";</script></head>
+<body>
+
+    
+    <div id="cap-loading-bar" style="display:none; width:0%"></div>
+
+    
+    <div id="capacitor-offline-overlay" class="hidden fixed inset-0 z-[99999] bg-white items-center justify-center flex-col gap-6 text-center p-8">
+        
+        <img src="https://gladen.bg/logo.svg" alt="Gladen.bg" class="w-48 mx-auto">
+        <div class="text-xl font-semibold text-gray-800">Няма интернет връзка</div>
+        <div class="text-gray-500">Моля, проверете интернет връзката си и опитайте отново.</div>
+        <button onclick="window.location.reload()" class="mt-4 px-6 py-3 bg-[#8bc53f] text-white rounded-lg font-medium hover:bg-[#7ab535] transition">Опитай отново</button>
+        <a href="tel:+359888888888" class="text-[#8bc53f] font-medium mt-2">Обадете ни се: 0888 888 888</a>
+    </div>
+
+    
+    <a href="#main-content" class="skip-link">Към основното съдържание</a>
+    <a href="#headerNav" class="skip-link">Към навигацията</a>
+
+                <!-- Google Tag Manager (noscript) -->
+        <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MZSMZHBP"
+        height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+        <!-- End Google Tag Manager (noscript) -->
+    
+    <!-- Header -->
+    <header class="shop-header">
+    <!-- Top Bar — Delivery Slot -->
+    <div class="header-top" x-data="{ 
+            displayText: '', 
+            slotText: '',
+            visible: false,
+            async fetchSlot() {
+                try {
+                    const response = await fetch('https://gladen.bg/ajax/modules/delivery-slot');
+                    const data = await response.json();
+                    if (data.active && data.slot_text) {
+                        this.displayText = data.display_text;
+                        this.slotText = data.slot_text;
+                        this.visible = true;
+                    }
+                } catch (e) {
+                    console.error('Failed to fetch delivery slot', e);
+                }
+            }
+         }" x-init="fetchSlot()">
+        <div class="header-top__shimmer"></div>
+        <div class="header-top__glow"></div>
+        <div class="content-wrapper header-top__content">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                class="header-top__icon" aria-hidden="true">
+                <path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" />
+                <path d="M15 18H9" />
+                <path d="M19 18h2a1 1 0 0 0 1-1v-3.65a2 2 0 0 0-.586-1.414l-2.435-2.435A2 2 0 0 0 17.565 9H14" />
+                <circle cx="7" cy="18" r="2" />
+                <circle cx="17" cy="18" r="2" />
+            </svg>
+            <span class="header-top__text">
+                <span x-text="displayText"></span> <span x-text="slotText" class="header-top__slot"></span>
+            </span>
+        </div>
+    </div>
+
+    <!-- Main Header -->
+    <div class="header-main">
+        <div class="content-wrapper">
+            <div class="header-content">
+                <!-- Mobile Menu Toggle -->
+                <button class="menu-toggle" 
+                        aria-label="Превключете меню"
+                        aria-controls="headerNav"
+                        aria-expanded="false">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="4" x2="20" y1="12" y2="12" />
+                        <line x1="4" x2="20" y1="6" y2="6" />
+                        <line x1="4" x2="20" y1="18" y2="18" />
+                    </svg>
+                </button>
+
+                <!-- Logo -->
+                <a href="https://gladen.bg" class="header-logo" aria-label="Начало">
+                    <picture>
+                        <source srcset="https://gladen.bg/logo.svg" type="image/svg+xml">
+                        <source srcset="https://gladen.bg/logo.webp" type="image/webp">
+                        <img src="https://gladen.bg/logo.png" alt="Gladen.bg" width="180" height="42">
+                    </picture>
+                </a>
+
+                <!-- Desktop Search -->
+                <div class="header-search" x-data="{
+                        query: '',
+                        results: { categories: [], brands: [], products: [] },
+                        mine: [],
+                        productsFound: 0,
+                        mineEnabled: false,
+                        show: false,
+                        loading: false,
+                        lastQuery: '',
+                        controller: null,
+                        logTimer: null,
+                        lastLoggedQuery: '',
+                        async fetchSuggestions() {
+                            if (this.query.length < 2) {
+                                this.show = false;
+                                this.results = { categories: [], brands: [], products: [] };
+                                this.mine = [];
+                                this.productsFound = 0;
+                                return;
+                            }
+                            // Skip if query hasn't changed
+                            if (this.query === this.lastQuery) return;
+                            
+                            // Abort previous request
+                            if (this.controller) {
+                                this.controller.abort();
+                            }
+                            this.controller = new AbortController();
+
+                            this.lastQuery = this.query;
+                            this.loading = true;
+                            const startTime = performance.now();
+                            console.log('Search Fetch Start', this.query);
+                            
+                            try {
+                                const q = encodeURIComponent(this.query);
+                                const [response, mine] = await Promise.all([
+                                    fetch(`https://gladen.bg/search/suggestions?q=${q}`, { signal: this.controller.signal }),
+                                    this.fetchMine(q, this.controller.signal)
+                                ]);
+                                const results = await response.json();
+                                this.mine = mine;
+                                // Counted before the ordered ones are taken out, so the
+                                // button does not vanish just because some results moved up.
+                                this.productsFound = Array.isArray(results?.products) ? results.products.length : 0;
+                                this.results = window.withoutOrderedSuggestions ? window.withoutOrderedSuggestions(results, mine) : results;
+                                const duration = performance.now() - startTime;
+                                console.log(`Search Fetch End: ${duration.toFixed(2)}ms`, this.results);
+
+                                this.show = (this.mine.length > 0 || this.results.categories.length > 0 || this.results.brands.length > 0 || this.results.products.length > 0);
+                                // Where the dropdown starts, so on a phone it can reach the bottom of the screen.
+                                this.$nextTick(() => {
+                                    const box = this.$el.querySelector('.search-suggestions');
+                                    if (box && this.show) box.style.setProperty('--suggestions-top', Math.round(box.getBoundingClientRect().top) + 'px');
+                                });
+
+                                // Push instant search analytics event
+                                if (this.results.dataLayer_event && window.pushDataLayerEvent) {
+                                    window.pushDataLayerEvent(this.results.dataLayer_event);
+                                }
+
+                                // Schedule debounced log (1.5s after last keystroke)
+                                this.scheduleInstantLog();
+                            } catch (e) {
+                                if (e.name === 'AbortError') {
+                                    // Ignore aborts
+                                    return;
+                                }
+                                console.error('Suggestions fetch failed', e);
+                            } finally {
+                                if (!this.controller || !this.controller.signal.aborted) {
+                                    this.loading = false;
+                                }
+                            }
+                        },
+                        async fetchMine(q, signal) {
+                            if (!this.mineEnabled) return [];
+                            try {
+                                const response = await fetch(`https://gladen.bg/search/suggestions/mine?q=${q}`, {
+                                    signal: signal,
+                                    headers: { 'Accept': 'application/json' }
+                                });
+                                if (!response.ok) return [];
+                                const data = await response.json();
+                                return Array.isArray(data.products) ? data.products : [];
+                            } catch (e) {
+                                if (e.name === 'AbortError') throw e;
+                                return [];
+                            }
+                        },
+                        scheduleInstantLog() {
+                            clearTimeout(this.logTimer);
+                            this.logTimer = setTimeout(() => {
+                                const q = this.query.trim();
+                                if (q.length >= 2 && q !== this.lastLoggedQuery) {
+                                    this.lastLoggedQuery = q;
+                                    const params = new URLSearchParams({
+                                        term: q,
+                                        url: '',
+                                        type: 'instant',
+                                        product_id: '',
+                                        results_count: this.results.products?.length || 0,
+                                        _token: document.querySelector('meta[name=csrf-token]')?.content || ''
+                                    });
+                                    navigator.sendBeacon('/search/track-click', params);
+                                }
+                            }, 1500);
+                        },
+                        trackSearchClick(url, type, productId, position) {
+                            clearTimeout(this.logTimer);
+                            const params = new URLSearchParams({
+                                term: this.query,
+                                url: url,
+                                type: type || 'instant',
+                                product_id: productId || '',
+                                position: position || '',
+                                results_count: this.results.products?.length || 0,
+                                _token: document.querySelector('meta[name=csrf-token]')?.content || ''
+                            });
+                            navigator.sendBeacon('/search/track-click', params);
+                        }
+                     }" @click.away="show = false">
+                    <form action="https://gladen.bg/search" method="GET" class="search-form" @submit="show = false">
+                        <input type="search" name="q" class="search-input"
+                            placeholder="Търсете продукти и марки" aria-label="Търсене на продукти"
+                            role="combobox" aria-expanded="false" aria-controls="searchSuggestions" aria-autocomplete="list"
+                            :aria-expanded="show"
+                            x-model="query" @input.debounce.200ms="fetchSuggestions()"
+                            @focus="if (query.length >= 2) fetchSuggestions()"
+                            @keydown.enter="$el.closest('form').requestSubmit()" autocomplete="off">
+                        <button type="submit" class="search-button" aria-label="Търсене"
+                            @click="show = false">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <circle cx="11" cy="11" r="8" />
+                                <path d="m21 21-4.3-4.3" />
+                            </svg>
+                        </button>
+                    </form>
+
+                    <!-- Suggestions Dropdown -->
+                    <div class="search-suggestions" id="searchSuggestions" x-show="show" x-effect="document.body.classList.toggle('search-suggestions-open', show)" x-cloak style="display: none;" role="listbox" aria-label="Предложения за търсене">
+                        <div class="suggestions-container">
+                            <!-- Ordered before (signed-in customers only) -->
+                            <div class="products-section suggestions-mine" x-show="mine.length > 0">
+                                <template x-if="mine.length > 0">
+                                    <div>
+                                        <h3 class="section-title">Поръчвали сте</h3>
+                                        <div class="suggestions-products-grid suggestions-products-grid--mine">
+                                            <template x-for="(product, idx) in mine" :key="'mine-' + product.url">
+                                                <a :href="product.url" class="suggestion-product-card" role="option"
+                                                   @click="trackSearchClick(product.url, 'instant', product.id, idx + 1)">
+                                                    <div class="suggestion-product-image">
+                                                        <template x-if="product.image">
+                                                            <img :src="product.image" :alt="product.title">
+                                                        </template>
+                                                        <template x-if="!product.image">
+                                                            <div
+                                                                class="flex items-center justify-center h-full bg-gray-100 text-gray-400">
+                                                                <i data-lucide="package"
+                                                                    style="width: 20px; height: 20px;"></i>
+                                                            </div>
+                                                        </template>
+                                                    </div>
+                                                    <div class="suggestion-product-info">
+                                                        <div class="product-details">
+                                                            <div class="suggestion-product-title"
+                                                                x-text="product.title"></div>
+                                                            <div class="suggestion-product-ordered"
+                                                                x-text="product.ordered_label"></div>
+                                                        </div>
+                                                        <div class="suggestion-product-prices">
+                                                            <div class="price-row">
+                                                                <div class="current-prices">
+                                                                    <span
+                                                                        x-text="new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(product.discounted_price || product.price) + ' ' + window.__('EUR')"></span>
+                                                                </div>
+                                                                <template x-if="product.discounted_price">
+                                                                    <div class="old-prices">
+                                                                        <span
+                                                                            x-text="new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(product.price) + ' ' + window.__('EUR')"></span>
+                                                                    </div>
+                                                                </template>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </a>
+                                            </template>
+                                        </div>
+                                    </div>
+                                </template>
+                            </div>
+
+                            <!-- Products Section -->
+                            <div class="products-section" x-show="results.products.length > 0">
+                                <template x-if="results.products.length > 0">
+                                    <div>
+                                        <h3 class="section-title">Резултати</h3>
+                                        <div class="suggestions-products-grid">
+                                            <template x-for="(product, idx) in results.products" :key="product.url">
+                                                <a :href="product.url" class="suggestion-product-card" role="option"
+                                                   @click="trackSearchClick(product.url, 'instant', null, idx + 1)">
+                                                    <div class="suggestion-product-image">
+                                                        <template x-if="product.image">
+                                                            <img :src="product.image" :alt="product.title">
+                                                        </template>
+                                                        <template x-if="!product.image">
+                                                            <div
+                                                                class="flex items-center justify-center h-full bg-gray-100 text-gray-400">
+                                                                <i data-lucide="package"
+                                                                    style="width: 20px; height: 20px;"></i>
+                                                            </div>
+                                                        </template>
+                                                    </div>
+                                                    <div class="suggestion-product-info">
+                                                        <div class="product-details">
+                                                            <div class="suggestion-product-title"
+                                                                x-text="product.title"></div>
+                                                        </div>
+                                                        <div class="suggestion-product-prices">
+                                                            <div class="price-row">
+                                                                <div class="current-prices">
+                                                                    <span
+                                                                        x-text="new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(product.discounted_price || product.price) + ' ' + window.__('EUR')"></span>
+                                                                    <template x-if="window.shopConfig?.dual_currency">
+                                                                        <span
+                                                                            x-text="new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format((product.discounted_price || product.price) * window.shopConfig?.exchange_rate) + ' ' + window.__('BGN')"></span>
+                                                                    </template>
+                                                                </div>
+                                                                <template x-if="product.discounted_price">
+                                                                    <div class="old-prices">
+                                                                        <span
+                                                                            x-text="new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(product.price) + ' ' + window.__('EUR')"></span>
+                                                                        <template
+                                                                            x-if="window.shopConfig?.dual_currency">
+                                                                            <span
+                                                                                x-text="new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(product.price * window.shopConfig?.exchange_rate) + ' ' + window.__('BGN')"></span>
+                                                                        </template>
+                                                                    </div>
+                                                                </template>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </a>
+                                            </template>
+                                        </div>
+                                    </div>
+                                </template>
+                            </div>
+                        </div>
+                        <!-- Sticky footer: the button stays in view while the list scrolls -->
+                        <template x-if="productsFound >= 6">
+                            <div class="suggestions-footer">
+                                <a :href="`https://gladen.bg/search?q=${encodeURIComponent(query)}`"
+                                    class="view-all-results-btn">
+                                    <span>Вижте всички резултати</span>
+                                    <i data-lucide="arrow-right" style="width: 16px; height: 16px;" aria-hidden="true"></i>
+                                </a>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+
+                <!-- Header Actions -->
+                <div class="header-actions">
+                    <!-- Wishlist -->
+                    
+                    <!-- User Account -->
+                                            <a href="https://gladen.bg/login" class="header-action" onclick="saveReturnUrl()"
+                            aria-label="Вход или Регистрация">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+                                <circle cx="12" cy="7" r="4" />
+                            </svg>
+                        </a>
+                    
+                    <!-- Cart Pill -->
+                    
+                    <a href="https://gladen.bg/cart" class="header-cart-pill">
+                        <span class="sr-only">Количка,</span>
+                        <div class="cart-pill-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <circle cx="8" cy="21" r="1" />
+                                <circle cx="19" cy="21" r="1" />
+                                <path
+                                    d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12" />
+                            </svg>
+                            <span class="action-badge" id="header-unique-count">0</span>
+                        </div>
+                        <div class="cart-pill-totals">
+                            <span class="cart-total-value" id="header-cart-total-eur">0.00 €</span>
+                                                    </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <div class="nav-backdrop" id="navBackdrop" style="display:none"></div>
+<nav class="header-nav" id="headerNav" style="visibility:hidden" aria-label="Основна навигация">
+    <div class="nav-drawer-header">
+        <a href="https://gladen.bg" class="nav-drawer-logo" aria-label="Начало">
+            
+            <img src="https://gladen.bg/logo.svg" alt="Gladen.bg" width="120" height="36">
+        </a>
+        <button class="nav-close-btn" id="navCloseBtn" aria-label="Затворете менюто">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+    </div>
+    <div class="content-wrapper">
+        <ul class="nav-list">
+                            <li class="nav-item " style="--item-index: 0">
+                    <a href="https://gladen.bg/category/hranitelni-stoki" 
+                       class="nav-link " 
+                       target="_self" 
+                       title="Храни">
+                                                    <span class="nav-icon">
+                                <i data-lucide="apple"></i>
+                            </span>
+                                                <span class="nav-label">Храни</span>
+                    </a>
+                                    </li>
+                            <li class="nav-item " style="--item-index: 1">
+                    <a href="https://gladen.bg/category/napitki" 
+                       class="nav-link " 
+                       target="_self" 
+                       title="Напитки">
+                                                    <span class="nav-icon">
+                                <i data-lucide="bottle-wine"></i>
+                            </span>
+                                                <span class="nav-label">Напитки</span>
+                    </a>
+                                    </li>
+                            <li class="nav-item " style="--item-index: 2">
+                    <a href="https://gladen.bg/category/bio" 
+                       class="nav-link " 
+                       target="_self" 
+                       title="Био">
+                                                    <span class="nav-icon">
+                                <i data-lucide="leafy-green"></i>
+                            </span>
+                                                <span class="nav-label">Био</span>
+                    </a>
+                                    </li>
+                            <li class="nav-item " style="--item-index: 3">
+                    <a href="https://gladen.bg/category/za-doma" 
+                       class="nav-link " 
+                       target="_self" 
+                       title="За дома">
+                                                    <span class="nav-icon">
+                                <i data-lucide="house"></i>
+                            </span>
+                                                <span class="nav-label">За дома</span>
+                    </a>
+                                    </li>
+                            <li class="nav-item " style="--item-index: 4">
+                    <a href="https://gladen.bg/category/kozmetika-i-drogeriya" 
+                       class="nav-link " 
+                       target="_self" 
+                       title="Козметика">
+                                                    <span class="nav-icon">
+                                <i data-lucide="rose"></i>
+                            </span>
+                                                <span class="nav-label">Козметика</span>
+                    </a>
+                                    </li>
+                            <li class="nav-item " style="--item-index: 5">
+                    <a href="https://gladen.bg/category/za-bebeto-i-deteto" 
+                       class="nav-link " 
+                       target="_self" 
+                       title="За детето">
+                                                    <span class="nav-icon">
+                                <i data-lucide="baby"></i>
+                            </span>
+                                                <span class="nav-label">За детето</span>
+                    </a>
+                                    </li>
+                            <li class="nav-item " style="--item-index: 6">
+                    <a href="https://gladen.bg/category/domashni-lyubimci" 
+                       class="nav-link " 
+                       target="_self" 
+                       title="Любимци">
+                                                    <span class="nav-icon">
+                                <i data-lucide="dog"></i>
+                            </span>
+                                                <span class="nav-label">Любимци</span>
+                    </a>
+                                    </li>
+                            <li class="nav-item " style="--item-index: 7">
+                    <a href="https://gladen.bg/promotions" 
+                       class="nav-link " 
+                       target="_self" 
+                       title="Промо">
+                                                    <span class="nav-icon">
+                                <i data-lucide="badge-percent"></i>
+                            </span>
+                                                <span class="nav-label">Промо</span>
+                    </a>
+                                    </li>
+                            <li class="nav-item " style="--item-index: 8">
+                    <a href="/new" 
+                       class="nav-link " 
+                       target="_self" 
+                       title="Нови">
+                                                    <span class="nav-icon">
+                                <i data-lucide="sparkle"></i>
+                            </span>
+                                                <span class="nav-label">Нови</span>
+                    </a>
+                                    </li>
+                            <li class="nav-item " style="--item-index: 9">
+                    <a href="https://gladen.bg/page/delivery" 
+                       class="nav-link " 
+                       target="_self" 
+                       title="Доставка">
+                                                    <span class="nav-icon">
+                                <i data-lucide="van"></i>
+                            </span>
+                                                <span class="nav-label">Доставка</span>
+                    </a>
+                                    </li>
+                    </ul>
+    </div>
+</nav>
+
+    
+    </header>
+
+    <!-- Main Content -->
+    <main id="main-content" role="main" tabindex="-1">
+                <div class="product-page">
+            <div class="content-wrapper">
+                                                    <div class="product-grid">
+                                    <!-- Product Column (Left) -->
+                                    <div class="product-images">
+                                        <div class="product-main-gallery product-block block-gallery">
+                                            <div class="main-image">
+                                                                                    <script type="application/json" id="product-page-config">{"productId":41711,"productTitle":"Hit Max \u043a\u0430\u0439\u043c\u0430 \u043e\u0442 \u043c\u043b\u044f\u043d\u043e \u043c\u0435\u0441\u043e 100% \u0442\u0435\u043b\u0435\u0448\u043a\u043e, \u043e\u0445\u043b\u0430\u0434\u0435\u043d\u043e, \u043d\u0430 \u043a\u0438\u043b\u043e\u0433\u0440\u0430\u043c (1 \u043a\u0433)","cartItemId":null,"firstVariationId":44666,"baseVariation":{"id":44666,"product_id":41711,"sku":"400884","vat_rate_id":2,"price":12.69,"discounted_price":null,"quantity":50,"frozen_quantity":0,"minimum_quantity":0.5,"step":0.25,"visual":"\u043d\u0430 \u043a\u0433","weight":1,"unit_id":2,"created_by":1,"updated_by":1,"created_at":"2026-02-27T08:02:25.000000Z","updated_at":"2026-11-05T08:05:05.000000Z","sort_order":0,"is_available":true,"promo_expires_at":null,"limon_product_id":null,"limon_variant_id":null,"available_quantity":47.725,"is_out_of_stock":false,"unit":{"id":2,"title":"\u043a\u0433","decimals":3,"is_default":0,"created_by":1,"updated_by":null,"created_at":"2026-02-27T04:23:47.000000Z","updated_at":"2026-02-27T04:23:47.000000Z"},"discounts":[]},"shopConfig":{"dual_currency":false,"exchange_rate":"1.95583"},"fallbackDiscounts":[],"shop_page_data":{"type":"product","id":"400884","parameter_id":"400884","name":"Hit Max \u043a\u0430\u0439\u043c\u0430 \u043e\u0442 \u043c\u043b\u044f\u043d\u043e \u043c\u0435\u0441\u043e 100% \u0442\u0435\u043b\u0435\u0448\u043a\u043e, \u043e\u0445\u043b\u0430\u0434\u0435\u043d\u043e, \u043d\u0430 \u043a\u0438\u043b\u043e\u0433\u0440\u0430\u043c (1 \u043a\u0433)","category":"\u041a\u0430\u0439\u043c\u0430 \u0438 \u0437\u0430\u0433\u043e\u0442\u043e\u0432\u043a\u0438","category_details":{"type":"category","id":568,"name":"\u041a\u0430\u0439\u043c\u0430 \u0438 \u0437\u0430\u0433\u043e\u0442\u043e\u0432\u043a\u0438"},"brand":"Hit Max","brand_details":{"type":"vendor","id":1881,"name":"Hit Max"},"sku":"400884","barcode":null,"price":12.69,"currency":"EUR","variants":[{"id":44666,"price":12.69,"quantity":50,"available_quantity":47.725,"min_quantity":0.5,"step":0.25,"unit":"\u043a\u0433"}]},"productDeliveryTypesCount":2,"productHasAllApiTypes":false,"productCartItems":[],"purchaseConditions":[]}</script>
+                                                                    <picture>
+                                                            <source srcset="https://gladen.bg/storage/products/8bc6bf4430e3c4ec372e0c2a09d78854a3ac77b706bd6292c51233fcf51236dd_250.webp 250w, https://gladen.bg/storage/products/8bc6bf4430e3c4ec372e0c2a09d78854a3ac77b706bd6292c51233fcf51236dd_380.webp 380w, https://gladen.bg/storage/products/8bc6bf4430e3c4ec372e0c2a09d78854a3ac77b706bd6292c51233fcf51236dd_500.webp 500w, https://gladen.bg/storage/products/8bc6bf4430e3c4ec372e0c2a09d78854a3ac77b706bd6292c51233fcf51236dd_750.webp 750w, https://gladen.bg/storage/products/8bc6bf4430e3c4ec372e0c2a09d78854a3ac77b706bd6292c51233fcf51236dd_2000.webp 2000w" sizes="(max-width: 767px) 100vw, 400px" type="image/webp">
+                                                        <img id="mainImage" 
+                                 src="https://gladen.bg/storage/products/8bc6bf4430e3c4ec372e0c2a09d78854a3ac77b706bd6292c51233fcf51236dd_500.jpg" 
+                                 srcset="https://gladen.bg/storage/products/8bc6bf4430e3c4ec372e0c2a09d78854a3ac77b706bd6292c51233fcf51236dd_250.jpg 250w, https://gladen.bg/storage/products/8bc6bf4430e3c4ec372e0c2a09d78854a3ac77b706bd6292c51233fcf51236dd_380.jpg 380w, https://gladen.bg/storage/products/8bc6bf4430e3c4ec372e0c2a09d78854a3ac77b706bd6292c51233fcf51236dd_500.jpg 500w, https://gladen.bg/storage/products/8bc6bf4430e3c4ec372e0c2a09d78854a3ac77b706bd6292c51233fcf51236dd_750.jpg 750w, https://gladen.bg/storage/products/8bc6bf4430e3c4ec372e0c2a09d78854a3ac77b706bd6292c51233fcf51236dd_2000.jpg 2000w"
+                                 sizes="(max-width: 767px) 100vw, 400px"
+                                 data-zoom-image="https://gladen.bg/storage/products/8bc6bf4430e3c4ec372e0c2a09d78854a3ac77b706bd6292c51233fcf51236dd_2000.jpg"
+                                 alt="Hit Max кайма от мляно месо 100% телешко, охладено, на килограм (1 кг)"
+                                 width="400"
+                                 height="400"
+                                 fetchpriority="high"
+                                 loading="eager"
+                                 class="main-product-image"
+                            >
+                        </picture>
+                    
+                                            
+                                            
+                                            
+                                            
+                                            <div id="productDiscountBadge" class="discount-badge hidden">
+                                                -0%
+                                            </div>
+
+                                        </div>
+
+                                                                                </div> <!-- End product-main-gallery -->
+
+                                        
+                                                                                    <!-- Product Info Extension (Under Photo Gallery) - Wrapper for Desktop -->
+                                            <div class="product-info-extension-wrapper">
+                                                                                                    <!-- Expiration Date -->
+                                                    
+                                                                                                    
+                                                <!-- Delivery Options -->
+                                                                                                    <div class="delivery-options-block product-block block-delivery">
+                                                        <h2>Доставка:</h2>
+                                                        <ul class="delivery-list">
+                                                                                                                            <li class="delivery-item">
+                                                                                                                                            <i data-lucide="truck"></i>
+                                                                                                                                        <span>
+                                                                        <strong>Доставка до адрес в София, Бистрица, Лозен, Банкя, Владая и Нови Искър</strong>
+                                                                                                                                                    Бърза доставка с наш собствен транспорт до вашия адрес.
+                                                                                                                                            </span>
+                                                                </li>
+                                                                                                                            <li class="delivery-item">
+                                                                                                                                            <i data-lucide="store"></i>
+                                                                                                                                        <span>
+                                                                        <strong>Вземане от Hit Max Младост</strong>
+                                                                                                                                                    Вземане от място в нашия физически магазин.
+                                                                                                                                            </span>
+                                                                </li>
+                                                                                                                    </ul>
+                                                    </div>
+                                                
+                                            </div>
+                                                                            </div>
+
+                                    <!-- Info Column (Right) -->
+                                    
+                                    <div class="product-info" data-product-id="41711">
+                                        <div class="product-title-group product-block block-header">
+                                            <!-- Primary Brand (Above Title) -->
+                                                                                            <a href="https://gladen.bg/brand/hit-max" class="product-brand-link">
+                                                    Hit Max
+                                                </a>
+                                            
+                                            <!-- Title -->
+                                            <h1 class="product-title" data-base-title="Hit Max кайма от мляно месо 100% телешко, охладено, на килограм (1 кг)">Hit Max кайма от мляно месо 100% телешко, охладено, на килограм (1 кг)</h1>
+                                        </div>
+
+                                        <!-- Price -->
+                                                                                    <div class="product-price product-block block-price">
+                                                                                                    
+                                                    <div id="priceDisplay">
+                                                        
+                                                        <div class="price-main ">
+                                                                                                                            12.69 €
+                                                                                                                    </div>
+
+                                                        
+                                                        
+                                                        
+                                                                                                            </div>
+
+                                                    
+                                                                                                                                                    
+                                                <div class="price-meta-row">
+                                                    <div id="priceUnitDisplay">
+                                                                                                            </div>
+                                                    <div id="volumeDiscountsContainer" class="volume-discounts-container"></div>
+                                                </div>
+                                            </div>
+                                        
+                                        
+                                        
+                                        <!-- Variations -->
+                                        
+
+                                        <!-- Product Options (New) -->
+                                        
+
+                                        <!-- Stock Availability (Returned here) -->
+                                                                                                                                                                                    <div class="product-stock-section product-block block-stock">
+                                                    <div class="stock-row">
+                                                        <i data-lucide="package-check"></i>
+                                                        <span class="stock-label">Наличност:</span>
+                                                        <span id="stockDisplay">
+                                                                                                                            <span class="stock-in">47.725 кг</span>
+                                                                                                                    </span>
+                                                    </div>
+                                                </div>
+                                                                                    
+
+                                        
+                                                                                                                                                                        
+
+                                        <!-- Add to Cart Section (Dynamic) -->
+                                                                                    <div class="add-to-cart-section product-block block-actions">
+                                                <!-- Mobile Price Display -->
+                                                <div id="stickyPriceDisplay" class="sticky-price-mobile">
+                                                                                                                                                                    <div class="sticky-price-primary">
+                                                            12.69 €
+                                                        </div>
+                                                                                                                                                            </div>
+
+                                                                                                <!-- Notify Me Container -->
+                                                <div id="notifyMeContainer" class="mt-3 hidden">
+                                                                                                            <button
+                                                            class="btn-notify-me"
+                                                            onclick="openStockNotificationModal(41711, 44666)"
+                                                        >
+                                                            <i data-lucide="bell"></i>
+                                                            Известете ме
+                                                        </button>
+                                                                                                    </div>
+
+                                                
+                                                <!-- Initial State: Add Button -->
+                                                <div id="addToCartContainer" class="">
+                                                    <div id="selectionPopup" class="selection-popup">Моля, изберете опция!</div>
+                                                    <button class="btn-add-to-cart" onclick="initialAddToCart()">
+                                                        <i data-lucide="shopping-cart"></i>
+                                                        Добавете
+                                                    </button>
+                                                </div>
+
+
+                                                <!-- Secondary State: Quantity Control -->
+                                                <div id="quantityControlContainer" class="relative hidden">
+                                                    <div class="quantity-selector">
+                                                        <!-- Left Button (Trash or Minus) -->
+                                                        <button type="button" class="quantity-btn btn-minus" onclick="decrementQuantity()" aria-label="Намали количество">
+                                                            <span id="decreaseIconWrapper">
+                                                                <i data-lucide="minus"></i>
+                                                            </span>
+                                                        </button>
+
+                                                        <!-- Middle: Input -->
+                                                        <div class="quantity-input-wrapper">
+                                                            <input type="text" class="quantity-value" id="quantityInput" value="1.000 кг" readonly aria-label="Количество на продукта">
+                                                        </div>
+
+                                                        <!-- Right Button (Plus) -->
+                                                        <button type="button" class="quantity-btn btn-plus" onclick="incrementQuantity()" aria-label="Увеличи количество">
+                                                            <i data-lucide="plus"></i>
+                                                        </button>
+                                                    </div>
+                                                                                                    </div>
+                                            </div>
+                                        
+                                        <!-- Wishlist Button (Moved under Add to Cart) -->
+                                                                                                                            
+                                        <!-- Meta Info (Categories, Series, Brands) -->
+                                                                                    <div class="product-meta-meta product-block block-meta">
+
+                                                <!-- Categories -->
+                                                                                                    <div class="meta-row">
+                                                        <i data-lucide="folder"></i>
+                                                        <div class="meta-items">
+                                                                                                                                                                                        <a href="https://gladen.bg/category/kayma-i-zagotovki" class="meta-link category-link primary">
+                                                                    Кайма и заготовки
+                                                                </a>
+                                                                                                                                                                                    </div>
+                                                    </div>
+                                                
+                                                <!-- Series -->
+                                                
+                                                <!-- Additional Brands -->
+                                                                                                
+                                            </div>
+                                        
+                                        <!-- SKU Display -->
+                                                                                                                                                                                <div class="product-sku-display product-block block-sku">
+                                                    <div class="sku-icon-wrapper">
+                                                        <i data-lucide="hash"></i>
+                                                    </div>
+                                                    <div class="sku-content">
+                                                        <span class="sku-label">SKU</span>
+                                                        <span id="skuDisplay" class="sku-value">400884</span>
+                                                    </div>
+                                                    <button type="button" class="sku-copy-btn" onclick="copySkuToClipboard(this)" title="Копирайте" aria-label="Копирай SKU">
+                                                        <i data-lucide="copy" class="sku-copy-icon"></i>
+                                                    </button>
+                                                </div>
+                                                                                    
+                                        
+                                                                                                                            <div class="gladnik-help-card product-block block-delivery-check">
+                                                <div class="gladnik-help-hd">
+                                                                                                            <span class="gladnik-help-hd-title">Полезно</span>
+                                                                                                    </div>
+
+                                                
+                                                                                                    <div id="priceDropContainer">
+                                                                                                                    <button
+                                                                type="button"
+                                                                class="gladnik-help-row"
+                                                                onclick="openPriceDropModal(41711, 44666, 12.69)"
+                                                            >
+                                                                <span class="gladnik-help-row-icon">
+                                                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></svg>
+                                                                </span>
+                                                                <span class="gladnik-help-row-copy">
+                                                                    <span class="gladnik-help-row-title">Извести ме при по-ниска цена</span>
+                                                                    <span class="gladnik-help-row-sub">Еднократен имейл, когато поевтинее</span>
+                                                                </span>
+                                                                <svg class="gladnik-help-row-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+                                                            </button>
+                                                                                                            </div>
+                                                                                            </div>
+                                        
+                                        
+                                        
+                                        <!-- Features (Moved to bottom of Right Column) -->
+                                        
+                                    </div> <!-- End product-info -->
+
+
+
+
+
+                                    <!-- Description -->
+                                                                            <div class="product-details product-block block-description">
+                                            <div class="block-description-grid">
+        <div class="details-content">
+            <p><strong>Hit Max кайма от мляно месо 100% телешко, охладено, на килограм (1 кг)</strong></p>
+
+<p>С фина и сочна текстура и наситен, автентичен аромат на качествено телешко месо, тази кайма е отлична основа за разнообразни кулинарни ястия. Приготвена от 100% българско телешко месо, тя притежава ниско съдържание на мазнини и високо съдържание на белтъчини, което я прави идеален избор за балансирано и пълноценно семейно меню. Подходяща е за приготвяне на традиционни кюфтета, кебапчета, бургери, сосове за паста или мусака.</p>
+
+
+
+<p><strong>Съставки:</strong> 100% телешко месо (произход: България), вода, декстроза, декстрин, антиоксидант: натриев аскорбат, тринатриев цитрат, оцветител: кармин.</p>
+
+<p><strong>Инструкция за употреба:</strong> Да се консумира след термична обработка.</p>
+
+<p><strong>Условия на съхранение:</strong> При температура от 0°C до +4°C.</p>
+
+<p><strong>Страна на произход:</strong> България</p>
+
+<p><strong>Производител:</strong> Хипермаркет HitMax</p>
+        </div>
+
+        <div class="nutrition-facts-component">
+            <div class="nf-header">
+                <h2 class="nf-title">Хранителни стойности</h2>
+                <span class="nf-serving">100 г</span>
+            </div>
+
+            <div class="nf-body">
+                                    <div class="nf-row nf-row--energy">
+                        <span class="nf-label">Енергийна стойност</span>
+                        <span class="nf-value">
+                            600 kJ                             /                             143 kcal                        </span>
+                    </div>
+                
+                                    <div class="nf-row ">
+                        <span class="nf-label">Мазнини</span>
+                        <span class="nf-value">7 г</span>
+                    </div>
+                                    <div class="nf-row nf-row--sub">
+                        <span class="nf-label">от които наситени мастни киселини</span>
+                        <span class="nf-value">3 г</span>
+                    </div>
+                                    <div class="nf-row ">
+                        <span class="nf-label">Въглехидрати</span>
+                        <span class="nf-value">0 г</span>
+                    </div>
+                                    <div class="nf-row nf-row--sub">
+                        <span class="nf-label">от които захари</span>
+                        <span class="nf-value">0 г</span>
+                    </div>
+                                    <div class="nf-row ">
+                        <span class="nf-label">Белтъчини</span>
+                        <span class="nf-value">20 г</span>
+                    </div>
+                                    <div class="nf-row ">
+                        <span class="nf-label">Сол</span>
+                        <span class="nf-value">1 г</span>
+                    </div>
+                            </div>
+        </div>
+    </div>
+                                        </div>
+                                    
+                                    <!-- Customer Reviews Section -->
+                                                                                                                
+                                    <!-- Short Description (Moved to end) -->
+                                    
+
+                                    </div> <!-- End product-grid -->
+                
+
+                
+                <div x-data="{ loaded: false, empty: false }" 
+                     x-show="!empty"
+                     x-init="fetch('https://gladen.bg/ajax/product/41711/co-purchases', {credentials: 'include'})
+                             .then(res => res.json())
+                             .then(data => { 
+                                 if (!data.html || data.html.trim() == '') { empty = true; return; }
+                                 $el.innerHTML = data.html; 
+                                 loaded = true; 
+                                 window.reInitIcons(); 
+                             })
+                             .catch(() => empty = true);"
+                     class="product-details product-block block-co-purchases min-h-[400px]"
+                >
+                    <div class="skeleton-loader">
+                        <div class="flex items-center gap-2 mb-6">
+                            <div class="w-6 h-6 bg-gray-200 rounded animate-pulse"></div>
+                            <div class="h-6 w-56 bg-gray-200 rounded animate-pulse"></div>
+                        </div>
+                        <div class="product-grid-container">
+                                                            <div class="bg-gray-100 rounded-xl aspect-[3/4] animate-pulse"></div>
+                                                            <div class="bg-gray-100 rounded-xl aspect-[3/4] animate-pulse"></div>
+                                                            <div class="bg-gray-100 rounded-xl aspect-[3/4] animate-pulse"></div>
+                                                            <div class="bg-gray-100 rounded-xl aspect-[3/4] animate-pulse"></div>
+                                                    </div>
+                    </div>
+                </div>
+
+                
+                                    <div x-data="{ loaded: false, empty: false }" 
+     x-show="!empty"
+     x-init="fetch('https://gladen.bg/ajax/product/41711/similar', {credentials: 'include'})
+             .then(res => res.json())
+             .then(data => { 
+                 if (!data.html || data.html.trim() == '') { empty = true; return; }
+                 $el.innerHTML = data.html; 
+                 loaded = true; 
+                 window.reInitIcons(); 
+             })
+             .catch(() => empty = true);"
+     class="product-details product-block block-similar min-h-[400px]"
+>
+    <div class="skeleton-loader">
+        <div class="flex items-center gap-2 mb-6">
+            <div class="w-6 h-6 bg-gray-200 rounded animate-pulse"></div>
+            <div class="h-6 w-48 bg-gray-200 rounded animate-pulse"></div>
+        </div>
+        <div class="product-grid-container">
+                            <div class="bg-gray-100 rounded-xl aspect-[3/4] animate-pulse"></div>
+                            <div class="bg-gray-100 rounded-xl aspect-[3/4] animate-pulse"></div>
+                            <div class="bg-gray-100 rounded-xl aspect-[3/4] animate-pulse"></div>
+                            <div class="bg-gray-100 rounded-xl aspect-[3/4] animate-pulse"></div>
+                    </div>
+    </div>
+</div>
+                
+                
+                <div x-data="{ loaded: false, empty: false }" 
+                     x-show="!empty"
+                     x-init="fetch('https://gladen.bg/ajax/product/41711/recommended', {credentials: 'include'})
+                             .then(res => res.json())
+                             .then(data => { 
+                                 if (!data.html || data.html.trim() == '') { empty = true; return; }
+                                 $el.innerHTML = data.html; 
+                                 loaded = true; 
+                                 window.reInitIcons(); 
+                             })
+                             .catch(() => empty = true);"
+                     class="product-details product-block block-recommendations min-h-[400px]"
+                >
+                    <div class="skeleton-loader">
+                        <div class="flex items-center gap-2 mb-6">
+                            <div class="w-6 h-6 bg-gray-200 rounded animate-pulse"></div>
+                            <div class="h-6 w-64 bg-gray-200 rounded animate-pulse"></div>
+                        </div>
+                        <div class="product-grid-container">
+                                                            <div class="bg-gray-100 rounded-xl aspect-[3/4] animate-pulse"></div>
+                                                            <div class="bg-gray-100 rounded-xl aspect-[3/4] animate-pulse"></div>
+                                                            <div class="bg-gray-100 rounded-xl aspect-[3/4] animate-pulse"></div>
+                                                            <div class="bg-gray-100 rounded-xl aspect-[3/4] animate-pulse"></div>
+                                                    </div>
+                    </div>
+                </div>
+
+                
+                
+                
+                <!-- Breadcrumbs -->
+
+            </div>
+        </div>
+
+
+    
+            </main>
+
+    <div id="optionSelectionModal" class="modal-overlay" style="display: none;" onclick="closeOptionModal(event)" role="dialog" aria-modal="true" aria-label="Изберете опции">
+    <div class="modal-container">
+        
+        
+        <div class="modal-header">
+            <div class="modal-title">
+                <i data-lucide="layers"></i>
+                Изберете опции
+            </div>
+            <button onclick="closeOptionModal()" class="modal-close" aria-label="Затворете прозорец">×</button>
+        </div>
+
+        
+        <div id="optionModalBody" class="modal-body">
+            <div class="modal-loading-wrap">
+                <div class="modal-premium-spinner"></div>
+                <p class="modal-loading-text">Зареждане на опции...</p>
+            </div>
+        </div>
+
+        
+        <div class="modal-footer">
+                <button onclick="closeOptionModal()" class="px-5 py-2.5 rounded-xl border border-gray-200 text-gray-500 hover:bg-gray-50 hover:text-gray-700 font-semibold transition-all duration-300 flex items-center gap-2 text-sm">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                    Отказ
+                </button>
+            <button id="confirmOptionsBtn" class="btn-primary-sm btn-primary" onclick="confirmModalOptions()">
+                <i data-lucide="check"></i>
+                Потвърди
+            </button>
+        </div>
+    </div>
+</div>
+    <div id="quickQtyModal" class="qqm-overlay hidden" onclick="if(event.target===this)closeQuickQtyModal()" role="dialog" aria-modal="true" aria-label="Изберете количество">
+    <div class="qqm-modal">
+        <button type="button" class="qqm-close" onclick="closeQuickQtyModal()" aria-label="Затвори">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+
+        
+        <div class="qqm-helper" id="qqmHelper">Ако искате да добавите по-голямо количество наведнъж, използвайте бутоните по-долу.</div>
+
+        
+        <div class="qqm-prices">
+            <div class="qqm-price-old hidden" id="qqmPriceOld"></div>
+            <div class="qqm-price-current" id="qqmPriceCurrent"></div>
+            <div class="qqm-savings" id="qqmSavings" style="display:none"></div>
+        </div>
+
+        
+        <div class="qqm-discounts hidden" id="qqmDiscounts"></div>
+
+        
+        <div class="qqm-controls">
+            <div class="qqm-qty-wrap">
+                <button type="button" class="qqm-btn qqm-btn-decrease" id="qqmDecrease" onclick="qqmSubtract()" aria-label="Намали количество">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg>
+                </button>
+                <div class="qqm-display" id="qqmDisplay">0</div>
+                <button type="button" class="qqm-btn qqm-btn-increase" id="qqmIncrease" onclick="qqmAdd(parseFloat(this.dataset.step || 1))" aria-label="Увеличи количество">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" x2="12" y1="5" y2="19"/><line x1="5" x2="19" y1="12" y2="12"/></svg>
+                </button>
+            </div>
+            <button type="button" class="qqm-btn-fast" id="qqmPlus5" onclick="qqmAdd(parseFloat(this.dataset.amount))">+5</button>
+            <button type="button" class="qqm-btn-fast" id="qqmPlus10" onclick="qqmAdd(parseFloat(this.dataset.amount))">+10</button>
+        </div>
+
+        
+        <div class="qqm-price-unit" id="qqmPriceUnit"></div>
+
+        
+        <div class="qqm-stock" id="qqmStock"></div>
+    </div>
+</div>
+    <div id="stockNotificationModal" class="modal-custom-overlay" style="display: none;" onclick="closeStockNotificationModal(event)" role="dialog" aria-modal="true" aria-labelledby="stockNotifTitle">
+    <div class="modal-custom-content" onclick="event.stopPropagation()">
+        
+        <!-- Header -->
+        <div class="modal-custom-header">
+            <h2 class="modal-custom-title" id="stockNotifTitle">
+                <i data-lucide="bell" style="color: var(--color-primary);"></i>
+                Известете ме
+            </h2>
+            <button onclick="closeStockNotificationModal()" class="modal-custom-close" aria-label="Затворете прозорец">
+                <i data-lucide="x" class="modal-custom-icon-close"></i>
+            </button>
+        </div>
+
+        <!-- Description -->
+        <p class="modal-custom-desc">
+            Въведете Вашия е-мейл адрес и ще Ви уведомим, когато продуктът отново е наличен, уведомлението ще е при първата му доставка и ще бъде еднократно.
+        </p>
+
+        <!-- Form -->
+        <form id="stockNotificationForm" onsubmit="submitStockNotification(event)">
+            <input type="hidden" id="notifyProductId" name="product_id" value="">
+            <input type="hidden" id="notifyVariationId" name="variation_id" value="">
+
+            <!-- Email Input -->
+            <div class="modal-custom-group">
+                <label for="notifyEmail" class="modal-custom-label">
+                    Е-мейл адрес *
+                </label>
+                <input 
+                    type="email" 
+                    id="notifyEmail" 
+                    name="email" 
+                    autocomplete="email"
+                    required
+                    placeholder="example@email.com"
+                    class="modal-custom-input"
+                >
+            </div>
+
+            <!-- GDPR Consent -->
+            <div class="modal-custom-checkbox-row">
+                <label class="premium-checkbox-wrapper group">
+                    <input type="checkbox" id="gdprConsent" name="gdpr_consent" required class="premium-checkbox-input">
+                    <span class="premium-checkbox-checkmark"></span>
+                    <span class="premium-checkbox-text">
+                        Съгласен съм моят е-мейл адрес да бъде използван за уведомяване относно наличността на този продукт. *
+                    </span>
+                </label>
+            </div>
+
+            <!-- Marketing Consent (Optional) -->
+            <div class="modal-custom-checkbox-row">
+                <label class="premium-checkbox-wrapper group">
+                    <input type="checkbox" id="marketingConsent" name="marketing_consent" class="premium-checkbox-input">
+                    <span class="premium-checkbox-checkmark"></span>
+                    <span class="premium-checkbox-text">
+                        Желая да получавам промоционални съобщения и оферти (по избор)
+                    </span>
+                </label>
+            </div>
+
+            <!-- Error Message -->
+            <div id="notifyError" class="modal-custom-error" style="display: none;">
+                <p></p>
+            </div>
+
+            <!-- Submit Button -->
+            <button 
+                type="submit" 
+                id="notifySubmitBtn"
+                class="modal-custom-btn-submit"
+            >
+                <i data-lucide="bell-ring" class="modal-custom-btn-icon"></i>
+                Абонирайте се
+            </button>
+        </form>
+    </div>
+</div>
+
+<script>
+    function openStockNotificationModal(productId, variationId = null) {
+        const modal = document.getElementById('stockNotificationModal');
+        const productIdInput = document.getElementById('notifyProductId');
+        const variationIdInput = document.getElementById('notifyVariationId');
+        const emailInput = document.getElementById('notifyEmail');
+        
+        // Set product and variation IDs
+        productIdInput.value = productId;
+        variationIdInput.value = variationId || '';
+        
+        // Prefill email if user is logged in
+                
+        // Reset form state
+        document.getElementById('stockNotificationForm').reset();
+                document.getElementById('notifyError').style.display = 'none';
+        
+        // Show modal
+        modal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+        
+        // Reinitialize Lucide icons
+        if (typeof lucide !== 'undefined') {
+            lucide.createIcons();
+        }
+
+        // Add Escape listener
+        const escHandler = (e) => {
+            if (e.key === 'Escape') {
+                closeStockNotificationModal();
+                document.removeEventListener('keydown', escHandler);
+            }
+        };
+        document.addEventListener('keydown', escHandler);
+    }
+    
+    function closeStockNotificationModal(event) {
+        if (event && event.target !== event.currentTarget && event.target.closest('.modal-custom-content')) return;
+        
+        const modal = document.getElementById('stockNotificationModal');
+        modal.classList.remove('active');
+        document.body.style.overflow = '';
+    }
+    
+    async function submitStockNotification(event) {
+        event.preventDefault();
+        
+        const form = event.target;
+        const submitBtn = document.getElementById('notifySubmitBtn');
+        const errorDiv = document.getElementById('notifyError');
+        const productId = document.getElementById('notifyProductId').value;
+        
+        // Hide previous messages
+        errorDiv.style.display = 'none';
+        
+        // Disable submit button
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<i data-lucide="loader-2" class="modal-custom-btn-icon animate-spin"></i> Изпращане...';
+        
+        try {
+            const formData = new FormData(form);
+            const response = await fetch(`/products/${productId}/notify`, {
+                method: 'POST',
+                headers: {
+                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
+                    'Accept': 'application/json',
+                },
+                body: formData
+            });
+            
+            const data = await response.json();
+            
+            if (data.success) {
+                // Success: Close modal and show toast
+                closeStockNotificationModal();
+                if (window.showToast) window.showToast(data.message, 'success');
+            } else {
+                // If user is already subscribed, show toast and close
+                // Check generally for "subscribed" or "абонирани" to catch variations
+                if (data.message && (data.message.includes('абонирани') || data.message.includes('subscribed'))) {
+                    if (window.showToast) window.showToast(data.message, 'secondary', 'info');
+                    closeStockNotificationModal();
+                    return;
+                }
+
+                errorDiv.querySelector('p').textContent = data.message || 'Възникна грешка. Моля, опитайте отново.';
+                errorDiv.style.display = 'block';
+            }
+        } catch (error) {
+            errorDiv.querySelector('p').textContent = 'Възникна грешка. Моля, опитайте отново.';
+            errorDiv.style.display = 'block';
+        } finally {
+            // Re-enable submit button
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = '<i data-lucide="bell-ring" class="modal-custom-btn-icon"></i> Абонирайте се';
+            
+            if (typeof lucide !== 'undefined') {
+                lucide.createIcons();
+            }
+        }
+    }
+</script>
+    <div id="priceDropModal" class="modal-custom-overlay" style="display: none;" onclick="closePriceDropModal(event)" role="dialog" aria-modal="true" aria-labelledby="priceDropTitle">
+    <div class="modal-custom-content" onclick="event.stopPropagation()">
+
+        <!-- Header -->
+        <div class="modal-custom-header">
+            <h2 class="modal-custom-title" id="priceDropTitle">
+                <i data-lucide="tag" style="color: var(--color-primary);"></i>
+                Следете цената
+            </h2>
+            <button onclick="closePriceDropModal()" class="modal-custom-close" aria-label="Затворете прозорец">
+                <i data-lucide="x" class="modal-custom-icon-close"></i>
+            </button>
+        </div>
+
+        <!-- Description -->
+        <p class="modal-custom-desc" id="priceDropDesc">
+            Въведете Вашия е-мейл адрес и ще Ви уведомим, когато цената на този продукт падне. Уведомлението е еднократно.
+        </p>
+
+                <div id="priceDropGuestNotice" class="modal-custom-desc" style="display: none;">
+            <p>Влезте в профила си, за да следите цената.</p>
+            <a href="https://gladen.bg/login" class="modal-custom-btn-submit" style="display:inline-flex; text-decoration:none; margin-top:8px;">
+                Вход
+            </a>
+        </div>
+        
+        <!-- Form -->
+        <form id="priceDropForm" onsubmit="submitPriceDrop(event)">
+            <input type="hidden" id="priceDropProductId" name="product_id" value="">
+            <input type="hidden" id="priceDropVariationId" name="variation_id" value="">
+
+            <!-- Email Input -->
+            <div class="modal-custom-group">
+                <label for="priceDropEmail" class="modal-custom-label">
+                    Е-мейл адрес *
+                </label>
+                <input
+                    type="email"
+                    id="priceDropEmail"
+                    name="email"
+                    autocomplete="email"
+                    required
+                    placeholder="example@email.com"
+                    class="modal-custom-input"
+                >
+            </div>
+
+            <!-- Target Price Input (Optional) -->
+            <div class="modal-custom-group">
+                <label for="priceDropTargetPrice" class="modal-custom-label">
+                    Известете ме, ако цената падне под
+                </label>
+                <div class="modal-custom-input-money">
+                    <input
+                        type="number"
+                        id="priceDropTargetPrice"
+                        name="target_price"
+                        step="0.01"
+                        min="0"
+                        inputmode="decimal"
+                        class="modal-custom-input"
+                    >
+                    <span class="modal-custom-input-suffix" aria-hidden="true">€</span>
+                </div>
+            </div>
+
+            <!-- GDPR Consent -->
+            <div class="modal-custom-checkbox-row">
+                <label class="premium-checkbox-wrapper group">
+                    <input type="checkbox" id="priceDropGdprConsent" name="gdpr_consent" required class="premium-checkbox-input">
+                    <span class="premium-checkbox-checkmark"></span>
+                    <span class="premium-checkbox-text">
+                        Съгласен съм моят е-мейл адрес да бъде използван за уведомяване относно цената на този продукт. *
+                    </span>
+                </label>
+            </div>
+
+            <!-- Marketing Consent (Optional) -->
+            <div class="modal-custom-checkbox-row">
+                <label class="premium-checkbox-wrapper group">
+                    <input type="checkbox" id="priceDropMarketingConsent" name="marketing_consent" class="premium-checkbox-input">
+                    <span class="premium-checkbox-checkmark"></span>
+                    <span class="premium-checkbox-text">
+                        Желая да получавам промоционални съобщения и оферти (по избор)
+                    </span>
+                </label>
+            </div>
+
+            <!-- Error Message -->
+            <div id="priceDropError" class="modal-custom-error" style="display: none;">
+                <p></p>
+            </div>
+
+            <!-- Submit Button -->
+            <button
+                type="submit"
+                id="priceDropSubmitBtn"
+                class="modal-custom-btn-submit"
+            >
+                <i data-lucide="tag" class="modal-custom-btn-icon"></i>
+                Абонирайте се
+            </button>
+        </form>
+    </div>
+</div>
+
+<script>
+    const priceDropGuestsAllowed = false;
+    const priceDropUserLoggedIn = false;
+
+    // The product page lets the visitor switch variation after load; the
+    // active variation button carries the live price, so read it from there
+    // and only fall back to what the opener passed.
+    function priceDropCurrentVariation(fallbackId, fallbackPrice) {
+        const btn = document.querySelector('.variation-btn.active');
+        if (btn) {
+            const discounted = parseFloat(btn.dataset.discountedPrice || '0');
+            const base = parseFloat(btn.dataset.price || '0');
+            return {
+                id: btn.dataset.variationId || fallbackId,
+                price: discounted > 0 ? discounted : base,
+            };
+        }
+        return { id: fallbackId, price: fallbackPrice };
+    }
+
+    function openPriceDropModal(productId, variationId = null, currentPrice = null) {
+        const modal = document.getElementById('priceDropModal');
+        const productIdInput = document.getElementById('priceDropProductId');
+        const variationIdInput = document.getElementById('priceDropVariationId');
+        const emailInput = document.getElementById('priceDropEmail');
+        const targetInput = document.getElementById('priceDropTargetPrice');
+        const form = document.getElementById('priceDropForm');
+        const guestNotice = document.getElementById('priceDropGuestNotice');
+
+        const current = priceDropCurrentVariation(variationId, currentPrice);
+
+        productIdInput.value = productId;
+        variationIdInput.value = current.id || '';
+
+        form.reset();
+        
+        // Prefilled with the price right now: "notify me below 2.09" reads as
+        // "any drop". Left untouched, it is sent as no threshold (see submit).
+        if (targetInput) {
+            if (current.price) {
+                targetInput.value = Number(current.price).toFixed(2);
+                targetInput.dataset.currentPrice = targetInput.value;
+                targetInput.max = targetInput.value;
+            } else {
+                targetInput.value = '';
+                delete targetInput.dataset.currentPrice;
+                targetInput.removeAttribute('max');
+            }
+        }
+        document.getElementById('priceDropError').style.display = 'none';
+
+        const desc = document.getElementById('priceDropDesc');
+        if (!priceDropUserLoggedIn && !priceDropGuestsAllowed) {
+            if (guestNotice) guestNotice.style.display = 'block';
+            if (desc) desc.style.display = 'none';
+            form.style.display = 'none';
+        } else {
+            if (guestNotice) guestNotice.style.display = 'none';
+            if (desc) desc.style.display = '';
+            form.style.display = '';
+        }
+
+        modal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+
+        if (typeof lucide !== 'undefined') {
+            lucide.createIcons();
+        }
+
+        const escHandler = (e) => {
+            if (e.key === 'Escape') {
+                closePriceDropModal();
+                document.removeEventListener('keydown', escHandler);
+            }
+        };
+        document.addEventListener('keydown', escHandler);
+    }
+
+    function closePriceDropModal(event) {
+        if (event && event.target !== event.currentTarget && event.target.closest('.modal-custom-content')) return;
+
+        const modal = document.getElementById('priceDropModal');
+        modal.classList.remove('active');
+        document.body.style.overflow = '';
+    }
+
+    async function submitPriceDrop(event) {
+        event.preventDefault();
+
+        const form = event.target;
+        const submitBtn = document.getElementById('priceDropSubmitBtn');
+        const errorDiv = document.getElementById('priceDropError');
+        const productId = document.getElementById('priceDropProductId').value;
+
+        errorDiv.style.display = 'none';
+
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<i data-lucide="loader-2" class="modal-custom-btn-icon animate-spin"></i> Изпращане...';
+
+        try {
+            const formData = new FormData(form);
+
+            // The field is prefilled with the current price; unchanged (or not
+            // lower) means "any drop", which the server expresses as no target.
+            const targetInput = document.getElementById('priceDropTargetPrice');
+            if (targetInput) {
+                const target = parseFloat(targetInput.value);
+                const current = parseFloat(targetInput.dataset.currentPrice || '');
+                if (!targetInput.value || isNaN(target) || (!isNaN(current) && target >= current)) {
+                    formData.delete('target_price');
+                }
+            }
+
+            const response = await fetch(`/products/${productId}/price-notify`, {
+                method: 'POST',
+                headers: {
+                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
+                    'Accept': 'application/json',
+                },
+                body: formData
+            });
+
+            const data = await response.json();
+
+            if (data.success) {
+                closePriceDropModal();
+                if (window.showToast) window.showToast(data.message, 'success');
+            } else {
+                if (data.message && data.message.includes('subscribed')) {
+                    if (window.showToast) window.showToast(data.message, 'secondary', 'info');
+                    closePriceDropModal();
+                    return;
+                }
+
+                errorDiv.querySelector('p').textContent = data.message || 'Възникна грешка. Моля, опитайте отново.';
+                errorDiv.style.display = 'block';
+            }
+        } catch (error) {
+            errorDiv.querySelector('p').textContent = 'Възникна грешка. Моля, опитайте отново.';
+            errorDiv.style.display = 'block';
+        } finally {
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = '<i data-lucide="tag" class="modal-custom-btn-icon"></i> Абонирайте се';
+
+            if (typeof lucide !== 'undefined') {
+                lucide.createIcons();
+            }
+        }
+    }
+</script>
+    <div id="warningModal" class="modal-overlay" style="display: none;" onclick="if(event.target === this) acknowledgeAndClose()" role="dialog" aria-modal="true" aria-labelledby="warningModalTitle">
+    <div class="modal-container warning-modal">
+        
+        <div class="warning-modal-accent"></div>
+        
+        
+        <button type="button" class="modal-close" onclick="acknowledgeAndClose()" aria-label="Затворете прозорец">
+            <i data-lucide="x"></i>
+        </button>
+        
+        
+        <div class="warning-modal-header">
+            <div class="warning-modal-icon-wrap">
+                <div class="warning-modal-icon-bg"></div>
+                <i data-lucide="info" class="warning-modal-icon"></i>
+            </div>
+            <h3 class="warning-modal-title" id="warningModalTitle">Известие</h3>
+        </div>
+        
+        
+        <div class="warning-modal-body" id="warningModalBody">
+            <!-- Message content will be injected via JS -->
+        </div>
+        
+        
+        <div class="warning-modal-footer" id="warningModalFooter" style="display: none;">
+            <i data-lucide="package-x" class="warning-modal-footer-icon"></i>
+            <span id="warningModalFooterText"></span>
+        </div>
+        
+        
+        <div class="warning-modal-actions">
+           <button type="button" class="warning-modal-btn" onclick="closeWarningModal()">
+               <i data-lucide="check"></i>
+               Съгласен съм
+           </button>
+        </div>
+    </div>
+</div>
+
+<style>
+/* Warning Modal - Premium Design */
+.warning-modal {
+    max-width: 480px;
+    width: 92%;
+    max-height: 90vh;
+    max-height: 90dvh;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    background: linear-gradient(145deg, #ffffff 0%, #fafbfc 100%);
+    border-radius: 20px;
+    padding: 0;
+    position: relative;
+    box-shadow: 
+        0 25px 50px -12px rgba(0, 0, 0, 0.25),
+        0 0 0 1px rgba(255, 255, 255, 0.1);
+    overflow-x: hidden;
+    animation: modalSlideIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes modalSlideIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9) translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+/* Gradient accent bar at top */
+.warning-modal-accent {
+    height: 4px;
+    background: linear-gradient(90deg, var(--color-primary) 0%, var(--color-secondary) 50%, var(--color-primary) 100%);
+    background-size: 200% 100%;
+    animation: shimmer 3s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+    0%, 100% { background-position: 0% 0%; }
+    50% { background-position: 100% 0%; }
+}
+
+/* Close button */
+.warning-modal .modal-close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.04);
+    border: none;
+    border-radius: 50%;
+    color: var(--color-gray-400);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    z-index: 10;
+}
+
+.warning-modal .modal-close:hover {
+    background: rgba(0, 0, 0, 0.08);
+    color: var(--color-gray-700);
+    transform: rotate(90deg);
+}
+
+.warning-modal .modal-close svg {
+    width: 18px;
+    height: 18px;
+}
+
+/* Header section */
+.warning-modal-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 32px 24px 20px;
+    text-align: center;
+}
+
+/* Animated icon wrapper */
+.warning-modal-icon-wrap {
+    position: relative;
+    width: 64px;
+    height: 64px;
+    margin-bottom: 16px;
+}
+
+.warning-modal-icon-bg {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, var(--color-secondary) 0%, #f59e0b 100%);
+    border-radius: 50%;
+    opacity: 0.15;
+    animation: iconPulse 2s ease-in-out infinite;
+}
+
+@keyframes iconPulse {
+    0%, 100% { transform: scale(1); opacity: 0.15; }
+    50% { transform: scale(1.1); opacity: 0.25; }
+}
+
+.warning-modal-icon {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 32px;
+    height: 32px;
+    color: var(--color-secondary);
+    stroke-width: 2;
+}
+
+/* Title */
+.warning-modal-title {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--color-gray-900);
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.warning-modal-title svg {
+    display: none; /* Hide the icon inside title since we have a separate one */
+}
+
+/* Body section */
+.warning-modal-body {
+    padding: 0 28px 24px;
+    font-size: 0.95rem;
+    color: var(--color-gray-600);
+    line-height: 1.7;
+    text-align: center;
+}
+
+/* Delivery status styling - for available items */
+.warning-modal-body strong:first-of-type {
+    display: inline-block;
+    background: linear-gradient(135deg, rgba(139, 197, 63, 0.12) 0%, rgba(139, 197, 63, 0.08) 100%);
+    color: var(--color-primary-dark);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin: 4px 2px;
+    border: 1px solid rgba(139, 197, 63, 0.2);
+}
+
+/* Unavailable items styling */
+.warning-modal-body strong:last-of-type {
+    display: inline-block;
+    background: linear-gradient(135deg, rgba(239, 68, 68, 0.12) 0%, rgba(239, 68, 68, 0.08) 100%);
+    color: #dc2626;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin: 4px 2px;
+    border: 1px solid rgba(239, 68, 68, 0.2);
+}
+
+/* Footer section */
+.warning-modal-footer {
+    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+    padding: 16px 24px;
+    margin: 0 20px 20px;
+    border-radius: 12px;
+    font-size: 0.85rem;
+    color: var(--color-gray-500);
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    border: 1px solid var(--color-gray-100);
+}
+
+.warning-modal-footer-icon {
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    color: var(--color-gray-400);
+    margin-top: 1px;
+}
+
+/* Actions section */
+.warning-modal-actions {
+    padding: 0 24px 24px;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.warning-modal-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 32px;
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+    color: white;
+    font-weight: 600;
+    font-size: 1rem;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 14px rgba(139, 197, 63, 0.35);
+}
+
+.warning-modal-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(139, 197, 63, 0.45);
+}
+
+.warning-modal-btn:active {
+    transform: translateY(0);
+}
+
+.warning-modal-btn svg {
+    width: 18px;
+    height: 18px;
+}
+
+/* Mobile adjustments */
+@media (max-width: 480px) {
+    .warning-modal {
+        width: 95%;
+        max-height: 85vh;
+        max-height: 85dvh;
+        margin: 16px;
+    }
+    
+    .warning-modal-header {
+        padding: 24px 20px 12px;
+    }
+    
+    .warning-modal-icon-wrap {
+        width: 48px;
+        height: 48px;
+        margin-bottom: 12px;
+    }
+    
+    .warning-modal-icon {
+        width: 24px;
+        height: 24px;
+    }
+    
+    .warning-modal-title {
+        font-size: 1.15rem;
+    }
+    
+    .warning-modal-body {
+        padding: 0 20px 16px;
+        font-size: 0.875rem;
+        line-height: 1.6;
+    }
+    
+    .warning-modal-footer {
+        margin: 0 16px 12px;
+        padding: 12px 14px;
+        font-size: 0.8rem;
+    }
+    
+    .warning-modal-actions {
+        padding: 0 20px 20px;
+    }
+    
+    .warning-modal-btn {
+        width: 100%;
+        padding: 14px 24px;
+    }
+}
+</style>
+
+    <!-- Breadcrumbs (above footer) -->
+    <div class="footer-breadcrumbs-container">
+    <div class="content-wrapper">
+        <nav aria-label="Навигация" class="footer-breadcrumbs">
+            <ol class="breadcrumb-list">
+                                    <li class="breadcrumb-item">
+                        <a href="https://gladen.bg" class="" >
+                            Онлайн супермаркет
+                        </a>
+                                                    <span class="separator">/</span>
+                                            </li>
+                                    <li class="breadcrumb-item">
+                        <a href="https://gladen.bg/category/hranitelni-stoki" class="" >
+                            Хранителни стоки
+                        </a>
+                                                    <span class="separator">/</span>
+                                            </li>
+                                    <li class="breadcrumb-item">
+                        <a href="https://gladen.bg/category/meso-i-mesni-produkti" class="" >
+                            Месо, риба и месни продукти
+                        </a>
+                                                    <span class="separator">/</span>
+                                            </li>
+                                    <li class="breadcrumb-item">
+                        <a href="https://gladen.bg/category/kayma-i-zagotovki" class="" >
+                            Кайма и заготовки
+                        </a>
+                                                    <span class="separator">/</span>
+                                            </li>
+                                    <li class="breadcrumb-item">
+                        <a href="https://gladen.bg/product/hit-max-mlyano-meso-100-teleshko-ohladeno" class="current"  aria-current="page" >
+                            Hit Max кайма от мляно месо 100% телешко, охладено, на килограм (1 кг)
+                        </a>
+                                            </li>
+                            </ol>
+        </nav>
+    </div>
+</div>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Онлайн супермаркет","item":"https://gladen.bg"},{"@type":"ListItem","position":2,"name":"Хранителни стоки","item":"https://gladen.bg/category/hranitelni-stoki"},{"@type":"ListItem","position":3,"name":"Месо, риба и месни продукти","item":"https://gladen.bg/category/meso-i-mesni-produkti"},{"@type":"ListItem","position":4,"name":"Кайма и заготовки","item":"https://gladen.bg/category/kayma-i-zagotovki"},{"@type":"ListItem","position":5,"name":"Hit Max кайма от мляно месо 100% телешко, охладено, на килограм (1 кг)","item":"https://gladen.bg/product/hit-max-mlyano-meso-100-teleshko-ohladeno"}]}
+</script>
+
+    <!-- Footer -->
+    <footer class="shop-footer" role="contentinfo" aria-label="Футър навигация">
+        <div class="content-wrapper">
+            <div class="footer-grid">
+                <div class="footer-column footer-brand">
+                    <a href="https://gladen.bg" class="footer-logo" aria-label="Начало">
+                        <img src="https://gladen.bg/images/logo-white.svg" alt="Gladen.bg" width="180" height="42">
+                    </a>
+                </div>
+                                    <div class="footer-column">
+                                                    <h3 class="footer-heading">Помощ и информация</h3>
+                            <ul class="footer-links">
+                                                                    <li>
+                                        <a href="https://gladen.bg/page/delivery" 
+                                           class="footer-link  " 
+                                           target="_self" 
+                                           title="Доставка">
+                                                                                        Доставка
+                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a href="https://gladen.bg/page/payments" 
+                                           class="footer-link  " 
+                                           target="_self" 
+                                           title="Плащане">
+                                                                                        Плащане
+                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a href="https://gladen.bg/page/faq" 
+                                           class="footer-link  " 
+                                           target="_self" 
+                                           title="Често задавани въпроси">
+                                                                                        Често задавани въпроси
+                                        </a>
+                                    </li>
+                                                            </ul>
+                                            </div>
+                                    <div class="footer-column">
+                                                    <h3 class="footer-heading">За нас</h3>
+                            <ul class="footer-links">
+                                                                    <li>
+                                        <a href="https://gladen.bg/page/about-us" 
+                                           class="footer-link  " 
+                                           target="_self" 
+                                           title="За Gladen.bg">
+                                                                                        За Gladen.bg
+                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a href="https://gladen.bg/page/stores" 
+                                           class="footer-link  " 
+                                           target="_self" 
+                                           title="Магазини">
+                                                                                        Магазини
+                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a href="https://gladen.bg/page/contacts" 
+                                           class="footer-link  " 
+                                           target="_self" 
+                                           title="Контакти">
+                                                                                        Контакти
+                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a href="https://gladen.bg/page/jobs" 
+                                           class="footer-link  " 
+                                           target="_self" 
+                                           title="Свободни позиции">
+                                                                                        Свободни позиции
+                                        </a>
+                                    </li>
+                                                            </ul>
+                                            </div>
+                                    <div class="footer-column">
+                                                    <h3 class="footer-heading">Правна информация</h3>
+                            <ul class="footer-links">
+                                                                    <li>
+                                        <a href="https://gladen.bg/page/terms" 
+                                           class="footer-link  " 
+                                           target="_self" 
+                                           title="Общи условия">
+                                                                                        Общи условия
+                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a href="https://gladen.bg/page/privacy-policy" 
+                                           class="footer-link  " 
+                                           target="_self" 
+                                           title="Политика за поверителност">
+                                                                                        Политика за поверителност
+                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a href="https://gladen.bg/page/cookies" 
+                                           class="footer-link  " 
+                                           target="_self" 
+                                           title="Бисквитки">
+                                                                                        Бисквитки
+                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a href="https://gladen.bg/page/return-policy" 
+                                           class="footer-link  " 
+                                           target="_self" 
+                                           title="Връщане на продукти">
+                                                                                        Връщане на продукти
+                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a href="/withdrawal" 
+                                           class="footer-link  " 
+                                           target="_self" 
+                                           title="Формуляр за отказ">
+                                                                                        Формуляр за отказ
+                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a href="https://gladen.bg/page/accessibility" 
+                                           class="footer-link  " 
+                                           target="_self" 
+                                           title="Декларация за достъпност">
+                                                                                        Декларация за достъпност
+                                        </a>
+                                    </li>
+                                                            </ul>
+                                            </div>
+                            </div>
+            <div class="footer-bottom">
+                <p>
+                    &copy; 2020 - 2026 Уеб Медия Груп АД Всички права запазени.
+                </p>
+
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        window.shopConfig={"dual_currency":false,"exchange_rate":"1.95583"};window.shopConfig.allDeliveryTypesCount=3;window.shopConfig.apiDeliveryTypesCount=1;window.isUserLoggedIn=false;
+                
+        window.shopConfig.guestWarningData=null;
+        
+        // Translations (Data Only)
+                window.translations={"Attention":"\u0412\u043d\u0438\u043c\u0430\u043d\u0438\u0435","Weight":"\u0422\u0435\u0433\u043b\u043e","Delivered only with:":"\u0414\u043e\u0441\u0442\u0430\u0432\u044f \u0441\u0435 \u0441\u0430\u043c\u043e:","Not delivered with :types":"\u041d\u0435 \u0441\u0435 \u0434\u043e\u0441\u0442\u0430\u0432\u044f \u0441 :types.","or":"\u0438\u043b\u0438","This message is shown once. Each product page indicates available delivery options.":"\u0422\u043e\u0432\u0430 \u0441\u044a\u043e\u0431\u0449\u0435\u043d\u0438\u0435 \u0441\u0435 \u043f\u043e\u043a\u0430\u0437\u0432\u0430 \u0435\u0434\u043d\u043e\u043a\u0440\u0430\u0442\u043d\u043e, \u043d\u0430 \u0432\u0441\u0435\u043a\u0438 \u043f\u0440\u043e\u0434\u0443\u043a\u0442 \u0435 \u043e\u0442\u0431\u0435\u043b\u044f\u0437\u0430\u043d\u043e \u0434\u043e\u043a\u044a\u0434\u0435 \u043c\u043e\u0436\u0435 \u0434\u0430 \u0431\u044a\u0434\u0435 \u0434\u043e\u0441\u0442\u0430\u0432\u0435\u043d.","BGN":"\u043b\u0432.","EUR":"\u20ac","You save:":"\u0421\u043f\u0435\u0441\u0442\u044f\u0432\u0430\u0442\u0435:","Selected:":"\u0418\u0437\u0431\u0440\u0430\u043d\u043e:","Error adding to cart":"\u0413\u0440\u0435\u0448\u043a\u0430 \u043f\u0440\u0438 \u0434\u043e\u0431\u0430\u0432\u044f\u043d\u0435 \u0432 \u043a\u043e\u043b\u0438\u0447\u043a\u0430\u0442\u0430","Error adding":"\u0413\u0440\u0435\u0448\u043a\u0430 \u043f\u0440\u0438 \u0434\u043e\u0431\u0430\u0432\u044f\u043d\u0435","Error loading":"\u0413\u0440\u0435\u0448\u043a\u0430 \u043f\u0440\u0438 \u0437\u0430\u0440\u0435\u0436\u0434\u0430\u043d\u0435","Please select at least one option":"\u041c\u043e\u043b\u044f \u0438\u0437\u0431\u0435\u0440\u0435\u0442\u0435 \u043f\u043e\u043d\u0435 \u0435\u0434\u043d\u0430 \u043e\u043f\u0446\u0438\u044f","Please select a variation":"\u041c\u043e\u043b\u044f \u0438\u0437\u0431\u0435\u0440\u0435\u0442\u0435 \u0440\u0430\u0437\u043d\u043e\u0432\u0438\u0434\u043d\u043e\u0441\u0442","Quantity of :product changed to :qty :unit":"\u041a\u043e\u043b\u0438\u0447\u0435\u0441\u0442\u0432\u043e\u0442\u043e \u043d\u0430 :product \u0435 \u043f\u0440\u043e\u043c\u0435\u043d\u0435\u043d\u043e \u043d\u0430 :qty :unit",":product removed from cart":":product \u0435 \u043f\u0440\u0435\u043c\u0430\u0445\u043d\u0430\u0442 \u043e\u0442 \u043a\u043e\u043b\u0438\u0447\u043a\u0430\u0442\u0430","Out of stock":"\u0418\u0437\u0447\u0435\u0440\u043f\u0430\u043d","No more stock available":"\u041d\u044f\u043c\u0430 \u043f\u043e\u0432\u0435\u0447\u0435 \u043d\u0430\u043b\u0438\u0447\u043d\u043e\u0441\u0442","Order Limit Reached":"\u0414\u043e\u0441\u0442\u0438\u0433\u043d\u0430\u0442\u043e \u0435 \u043c\u0430\u043a\u0441\u0438\u043c\u0430\u043b\u043d\u043e\u0442\u043e \u043a\u043e\u043b\u0438\u0447\u0435\u0441\u0442\u0432\u043e \u0437\u0430 \u0435\u0434\u043d\u0430 \u043f\u043e\u0440\u044a\u0447\u043a\u0430",":product added to cart":":product \u0435 \u0434\u043e\u0431\u0430\u0432\u0435\u043d \u0432 \u043a\u043e\u043b\u0438\u0447\u043a\u0430\u0442\u0430","pcs":"\u0431\u0440.","pcs.":"\u0431\u0440.","x":"\u0445","per":"\u0437\u0430","Loading...":"\u0417\u0430\u0440\u0435\u0436\u0434\u0430\u043d\u0435...","The product":"\u041f\u0440\u043e\u0434\u0443\u043a\u0442\u044a\u0442","Favorites":"\u041b\u044e\u0431\u0438\u043c\u0438","Adding to list":"\u0414\u043e\u0431\u0430\u0432\u044f\u043d\u0435 \u043a\u044a\u043c \u0441\u043f\u0438\u0441\u044a\u043a","Add to list":"\u0414\u043e\u0431\u0430\u0432\u0435\u0442\u0435 \u0432 \u0441\u043f\u0438\u0441\u044a\u043a","In Favorites":"\u0412 \u041b\u044e\u0431\u0438\u043c\u0438","In":"\u0412","In :count lists":"\u0412 :count \u0441\u043f\u0438\u0441\u044a\u043a\u0430","Add to favorites":"\u0414\u043e\u0431\u0430\u0432\u0435\u0442\u0435 \u0432 \u043b\u044e\u0431\u0438\u043c\u0438","Wishlist options":"\u041e\u043f\u0446\u0438\u0438 \u043d\u0430 \u0441\u043f\u0438\u0441\u044a\u043a\u0430","Remove from lists":"\u041f\u0440\u0435\u043c\u0430\u0445\u043d\u0435\u0442\u0435 \u043e\u0442 \u0441\u043f\u0438\u0441\u044a\u0446\u0438\u0442\u0435","Removing from lists":"\u041f\u0440\u0435\u043c\u0430\u0445\u0432\u0430\u043d\u0435 \u043e\u0442 \u0441\u043f\u0438\u0441\u044a\u0446\u0438","Removing from list":"\u041f\u0440\u0435\u043c\u0430\u0445\u0432\u0430\u043d\u0435 \u043e\u0442 \u0441\u043f\u0438\u0441\u044a\u043a","Create new list":"\u0421\u044a\u0437\u0434\u0430\u0439\u0442\u0435 \u043d\u043e\u0432 \u0441\u043f\u0438\u0441\u044a\u043a","List name":"\u0418\u043c\u0435 \u043d\u0430 \u0441\u043f\u0438\u0441\u044a\u043a\u0430","Create and add":"\u0421\u044a\u0437\u0434\u0430\u0439\u0442\u0435 \u0438 \u0434\u043e\u0431\u0430\u0432\u0438","You have no lists":"\u041d\u044f\u043c\u0430\u0442\u0435 \u0441\u043f\u0438\u0441\u044a\u0446\u0438","Please enter a list name":"\u041c\u043e\u043b\u044f, \u0432\u044a\u0432\u0435\u0434\u0435\u0442\u0435 \u0438\u043c\u0435 \u043d\u0430 \u0441\u043f\u0438\u0441\u044a\u043a\u0430","Error creating":"\u0413\u0440\u0435\u0448\u043a\u0430 \u043f\u0440\u0438 \u0441\u044a\u0437\u0434\u0430\u0432\u0430\u043d\u0435",":product was removed from Favorites":":product \u0431\u0435\u0448\u0435 \u043f\u0440\u0435\u043c\u0430\u0445\u043d\u0430\u0442 \u043e\u0442 \u041b\u044e\u0431\u0438\u043c\u0438",":product was removed from list :list":":product \u0431\u0435\u0448\u0435 \u043f\u0440\u0435\u043c\u0430\u0445\u043d\u0430\u0442 \u043e\u0442 \u0441\u043f\u0438\u0441\u044a\u043a :list",":product is not in any list":":product \u043d\u0435 \u0435 \u0432 \u043d\u0438\u0442\u043e \u0435\u0434\u0438\u043d \u0441\u043f\u0438\u0441\u044a\u043a","Remove from all":"\u041f\u0440\u0435\u043c\u0430\u0445\u043d\u0435\u0442\u0435 \u043e\u0442 \u0432\u0441\u0438\u0447\u043a\u0438",":product was removed from all lists":":product \u0431\u0435\u0448\u0435 \u043f\u0440\u0435\u043c\u0430\u0445\u043d\u0430\u0442 \u043e\u0442 \u0432\u0441\u0438\u0447\u043a\u0438 \u0441\u043f\u0438\u0441\u044a\u0446\u0438",":product was added to new list :list":":product \u0431\u0435\u0448\u0435 \u0434\u043e\u0431\u0430\u0432\u0435\u043d \u0432 \u043d\u043e\u0432 \u0441\u043f\u0438\u0441\u044a\u043a :list","Product :product was added to Favorites":":product \u0431\u0435\u0448\u0435 \u0434\u043e\u0431\u0430\u0432\u0435\u043d \u0432 \u041b\u044e\u0431\u0438\u043c\u0438","was moved":"\u0431\u0435\u0448\u0435 \u043f\u0440\u0435\u043c\u0435\u0441\u0442\u0435\u043d","was added":"\u0431\u0435\u0448\u0435 \u0434\u043e\u0431\u0430\u0432\u0435\u043d",":product was :action in Favorites":":product :action \u0432 \u041b\u044e\u0431\u0438\u043c\u0438",":product was :action in list :list":":product :action \u0432 \u0441\u043f\u0438\u0441\u044a\u043a :list","Code copied!":"\u041a\u043e\u0434\u044a\u0442 \u0435 \u043a\u043e\u043f\u0438\u0440\u0430\u043d!","Promo ends in:":"\u041f\u0440\u043e\u043c\u043e\u0446\u0438\u044f\u0442\u0430 \u0438\u0437\u0442\u0438\u0447\u0430 \u0441\u043b\u0435\u0434:","Expired":"\u0418\u0437\u0442\u0435\u043a\u043b\u0430","Copy":"\u041a\u043e\u043f\u0438\u0440\u0430\u0439\u0442\u0435","Added to cart":"Added to cart","\u20ac":"\u20ac","Sofia":"\u0421\u043e\u0444\u0438\u044f","Bulgaria":"\u0411\u044a\u043b\u0433\u0430\u0440\u0438\u044f","kg":"\u043a\u0433","Slide":"\u0421\u043b\u0430\u0439\u0434","Slide :number":"\u0421\u043b\u0430\u0439\u0434 :number","Would you like to receive notifications?":"\u0418\u0441\u043a\u0430\u0442\u0435 \u043b\u0438 \u0434\u0430 \u043f\u043e\u043b\u0443\u0447\u0430\u0432\u0430\u0442\u0435 \u0438\u0437\u0432\u0435\u0441\u0442\u0438\u044f?","We will notify you about promotions and special offers.":"\u0429\u0435 \u0412\u0438 \u0443\u0432\u0435\u0434\u043e\u043c\u044f\u0432\u0430\u043c\u0435 \u0437\u0430 \u043f\u0440\u043e\u043c\u043e\u0446\u0438\u0438 \u0438 \u0441\u043f\u0435\u0446\u0438\u0430\u043b\u043d\u0438 \u043e\u0444\u0435\u0440\u0442\u0438.","Yes, I want":"\u0414\u0430, \u0438\u0441\u043a\u0430\u043c","Not now":"\u041d\u0435 \u0441\u0435\u0433\u0430","Please confirm:":"\u041c\u043e\u043b\u044f, \u043f\u043e\u0442\u0432\u044a\u0440\u0434\u0435\u0442\u0435:","Required option":"\u0417\u0430\u0434\u044a\u043b\u0436\u0438\u0442\u0435\u043b\u043d\u0430 \u043e\u043f\u0446\u0438\u044f","Please select an option!":"\u041c\u043e\u043b\u044f, \u0438\u0437\u0431\u0435\u0440\u0435\u0442\u0435 \u043e\u043f\u0446\u0438\u044f!","Volume discount:":"\u041e\u0442\u0441\u0442\u044a\u043f\u043a\u0430 \u0437\u0430 \u043a\u043e\u043b\u0438\u0447\u0435\u0441\u0442\u0432\u043e:","Total:":"\u041e\u0431\u0449\u043e:","Choose quantity":"\u0418\u0437\u0431\u0435\u0440\u0435\u0442\u0435 \u043a\u043e\u043b\u0438\u0447\u0435\u0441\u0442\u0432\u043e","Availability:":"\u041d\u0430\u043b\u0438\u0447\u043d\u043e\u0441\u0442:","For every":"\u0417\u0430 \u0432\u0441\u0435\u043a\u0438","Only the first":"\u0421\u0430\u043c\u043e \u043f\u044a\u0440\u0432\u0438\u0442\u0435","All available stock is in your cart":"\u0412\u0441\u0438\u0447\u043a\u0438 \u043d\u0430\u043b\u0438\u0447\u043d\u0438 \u0431\u0440\u043e\u0439\u043a\u0438 \u0441\u0430 \u0432\u0435\u0447\u0435 \u0432 \u043a\u043e\u043b\u0438\u0447\u043a\u0430\u0442\u0430 \u0432\u0438","Low stock":"\u041d\u0438\u0441\u043a\u0430 \u043d\u0430\u043b\u0438\u0447\u043d\u043e\u0441\u0442","available":"\u043d\u0430\u043b\u0438\u0447\u043d\u0438","in cart":"\u0432 \u043a\u043e\u043b\u0438\u0447\u043a\u0430\u0442\u0430","Out of Stock":"\u0418\u0437\u0447\u0435\u0440\u043f\u0430\u043d","Already Subscribed":"\u0410\u0431\u043e\u043d\u0438\u0440\u0430\u043d\u0438 \u0441\u0442\u0435","Insufficient stock for this product.":"\u041d\u0435\u0434\u043e\u0441\u0442\u0430\u0442\u044a\u0447\u043d\u0430 \u043d\u0430\u043b\u0438\u0447\u043d\u043e\u0441\u0442 \u0437\u0430 \u0442\u043e\u0437\u0438 \u043f\u0440\u043e\u0434\u0443\u043a\u0442.","Of this option in cart":"\u041e\u0442 \u0442\u0430\u0437\u0438 \u043e\u043f\u0446\u0438\u044f \u0432 \u043a\u043e\u043b\u0438\u0447\u043a\u0430\u0442\u0430","total in cart":"\u043e\u0431\u0449\u043e \u0432 \u043a\u043e\u043b\u0438\u0447\u043a\u0430\u0442\u0430","Added:":"\u0414\u043e\u0431\u0430\u0432\u0435\u043d\u0438:","of the option":"\u043e\u0442 \u043e\u043f\u0446\u0438\u044f\u0442\u0430","total":"\u043e\u0431\u0449\u043e","of the product":"\u043e\u0442 \u043f\u0440\u043e\u0434\u0443\u043a\u0442\u0430","Stock":"\u041d\u0430\u043b\u0438\u0447\u043d\u043e\u0441\u0442","Cart updated":"\u041a\u043e\u043b\u0438\u0447\u043a\u0430\u0442\u0430 \u0435 \u043e\u0431\u043d\u043e\u0432\u0435\u043d\u0430","Error updating":"\u0413\u0440\u0435\u0448\u043a\u0430 \u043f\u0440\u0438 \u043e\u0431\u043d\u043e\u0432\u044f\u0432\u0430\u043d\u0435","Removed from cart":"\u041f\u0440\u0435\u043c\u0430\u0445\u043d\u0430\u0442\u043e \u043e\u0442 \u043a\u043e\u043b\u0438\u0447\u043a\u0430\u0442\u0430","Session expired. Please refresh the page.":"\u0421\u0435\u0441\u0438\u044f\u0442\u0430 \u0438\u0437\u0442\u0435\u0447\u0435. \u041c\u043e\u043b\u044f, \u043e\u043f\u0440\u0435\u0441\u043d\u0435\u0442\u0435 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0430\u0442\u0430.","I am Gladnik! Feed me to unlock reward boxes!":"\u0410\u0437 \u0441\u044a\u043c \u0413\u043b\u0430\u0434\u043d\u0438\u043a! \u0425\u0440\u0430\u043d\u0438 \u043c\u0435, \u0437\u0430 \u0434\u0430 \u043e\u0442\u043a\u043b\u044e\u0447\u0438\u0448 \u043a\u0443\u0442\u0438\u0438 \u0441 \u043d\u0430\u0433\u0440\u0430\u0434\u0438!","I am back! Let\u0027s keep going!":"\u0412\u044a\u0440\u043d\u0430\u0445 \u0441\u0435! \u0414\u0430 \u043f\u0440\u043e\u0434\u044a\u043b\u0436\u0438\u043c!","Yummy!":"\u0412\u043a\u0443\u0441\u043d\u043e!","More!":"\u041e\u0449\u0435!","Product removed.":"\u041f\u0440\u043e\u0434\u0443\u043a\u0442\u044a\u0442 \u0435 \u043f\u0440\u0435\u043c\u0430\u0445\u043d\u0430\u0442.","Fully fed! Open the reward boxes!":"\u041d\u0430\u043f\u044a\u043b\u043d\u043e \u043d\u0430\u0445\u0440\u0430\u043d\u0435\u043d! \u041e\u0442\u0432\u043e\u0440\u0438 \u043a\u0443\u0442\u0438\u0438\u0442\u0435 \u0441 \u043d\u0430\u0433\u0440\u0430\u0434\u0438!","So spicy! My body is on fire!":"\u0422\u043e\u043b\u043a\u043e\u0432\u0430 \u043b\u044e\u0442\u043e! \u0413\u043e\u0440\u044f \u0446\u0435\u043b\u0438\u044f\u0442!","I love sweets! Sugar rush!":"\u041e\u0431\u0438\u0447\u0430\u043c \u0441\u043b\u0430\u0434\u043a\u043e\u0442\u043e! \u0417\u0430\u0445\u0430\u0440\u0435\u043d \u0443\u0434\u0430\u0440!","Terribly sour!":"\u0423\u0436\u0430\u0441\u043d\u043e \u043a\u0438\u0441\u0435\u043b\u043e!","I froze! Click 3 times!":"\u0417\u0430\u043c\u0440\u044a\u0437\u043d\u0430\u0445! \u041a\u043b\u0438\u043a\u043d\u0438 3 \u043f\u044a\u0442\u0438!","Fizzy! Bubble-bubble!":"\u0413\u0430\u0437\u0438\u0440\u0430\u043d\u043e! \u0411\u044a\u043b\u0431\u0443\u043a-\u0431\u044a\u043b\u0431\u0443\u043a!","The ice is cracking!":"\u041b\u0435\u0434\u044a\u0442 \u0441\u0435 \u043f\u0443\u043a\u0430!","Almost there!":"\u041f\u043e\u0447\u0442\u0438!","I am free!":"\u0421\u0432\u043e\u0431\u043e\u0434\u0435\u043d \u0441\u044a\u043c!","Choose a box!":"\u0418\u0437\u0431\u0435\u0440\u0438 \u043a\u0443\u0442\u0438\u044f!","Opened":"\u041e\u0442\u0432\u043e\u0440\u0435\u043d\u0430","Locked":"\u0417\u0430\u043a\u043b\u044e\u0447\u0435\u043d\u0430","Box":"\u041a\u0443\u0442\u0438\u044f","You won:":"\u0421\u043f\u0435\u0447\u0435\u043b\u0438\u0445\u0442\u0435:","Remaining for the day:":"\u041e\u0441\u0442\u0430\u0432\u0430\u0449\u0438 \u0437\u0430 \u0434\u0435\u043d\u044f:","This box is already opened!":"\u0422\u0430\u0437\u0438 \u043a\u0443\u0442\u0438\u044f \u0432\u0435\u0447\u0435 \u0435 \u043e\u0442\u0432\u043e\u0440\u0435\u043d\u0430!","This box is locked!":"\u0422\u0430\u0437\u0438 \u043a\u0443\u0442\u0438\u044f \u0435 \u0437\u0430\u043a\u043b\u044e\u0447\u0435\u043d\u0430!","Error opening box":"\u0413\u0440\u0435\u0448\u043a\u0430 \u043f\u0440\u0438 \u043e\u0442\u0432\u0430\u0440\u044f\u043d\u0435 \u043d\u0430 \u043a\u0443\u0442\u0438\u044f\u0442\u0430","You won":"\u0421\u043f\u0435\u0447\u0435\u043b\u0438\u0445\u0442\u0435","The amount was added to your wallet and will be applied as a discount on your next order!":"\u0421\u0443\u043c\u0430\u0442\u0430 \u0435 \u0434\u043e\u0431\u0430\u0432\u0435\u043d\u0430 \u0432 \u043f\u043e\u0440\u0442\u0444\u0435\u0439\u043b\u0430 \u0432\u0438 \u0438 \u0449\u0435 \u0441\u0435 \u043f\u0440\u0438\u0441\u043f\u0430\u0434\u043d\u0435 \u043a\u0430\u0442\u043e \u043e\u0442\u0441\u0442\u044a\u043f\u043a\u0430 \u043f\u0440\u0438 \u0441\u043b\u0435\u0434\u0432\u0430\u0449\u0430\u0442\u0430 \u0432\u0438 \u043f\u043e\u0440\u044a\u0447\u043a\u0430!"};window.trans=(k,r={})=>{let t=(window.translations&&window.translations[k])||k;for(const[x,v]of Object.entries(r))t=t.replace(':'+x,v);return t};window.__=window.trans;
+
+        // Session Toasts (Laravel Flash) - Must stay inline to capture session data
+        window._toastQueue = [];
+                        
+            </script>
+
+    <script type="module" src="https://gladen.bg/build/assets/app-BkifzznN.js"></script><script type="module" src="https://gladen.bg/build/assets/shop-X2f2-Xmc.js"></script>
+    
+    
+    <script>
+        window.__FIREBASE_VAPID_KEY = 'BKYCZqudXBSNUZkIq4wWH0Vb63tNnWnFefgnGHYuwOz1U_ushs-EOqlNiK1cNd-ReyofMPkz8B1x3cp5E7qrPcE';
+        window.__USER = null;
+    </script>
+
+    <script type="module" src="https://gladen.bg/build/assets/capacitor-bridge-Cj6Kmkcw.js"></script>
+    
+    
+
+    <script type="module" src="https://gladen.bg/build/assets/push-notifications-D-mgwB-9.js"></script>
+    <script type="module" src="https://gladen.bg/build/assets/analytics-beacon-BeUG6QYS.js"></script>
+    <script type="module" src="https://gladen.bg/build/assets/cookie-consent-BP5hFUkn.js"></script>
+    <div id="cookie-consent-banner" class="cookie-consent-banner" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="cookie-consent-title" aria-describedby="cookie-consent-desc">
+    <div class="cookie-consent-overlay" aria-hidden="true"></div>
+    <div class="cookie-consent-container">
+        <div class="cookie-consent-content">
+            <div class="cookie-consent-header">
+                <svg class="cookie-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    aria-hidden="true" focusable="false">
+                    <path d="M12 2a10 10 0 1 0 10 10 4 4 0 0 1-5-5 4 4 0 0 1-5-5" />
+                    <path d="M8.5 8.5v.01" />
+                    <path d="M16 15.5v.01" />
+                    <path d="M12 12v.01" />
+                    <path d="M11 17v.01" />
+                    <path d="M7 14v.01" />
+                </svg>
+                <h3 id="cookie-consent-title">Настройки на бисквитките</h3>
+            </div>
+            <p id="cookie-consent-desc" class="cookie-consent-text">
+                Използваме бисквитки, за да подобрим вашето изживяване. Можете да персонализирате предпочитанията си по-долу.
+                <a href="https://gladen.bg/page/privacy-policy"
+                    class="cookie-consent-link">Политиката за поверителност</a>
+            </p>
+
+            <div class="cookie-consent-options" role="group" aria-label="Настройки на бисквитките">
+                
+                <div class="cookie-option">
+                    <div class="cookie-option-info">
+                        <span class="cookie-option-label" id="cookie-label-necessary">Необходими</span>
+                        <span
+                            class="cookie-option-desc" id="cookie-desc-necessary">Задължителни за работата на сайта (сесия, сигурност, количка)</span>
+                    </div>
+                    <label class="cookie-toggle cookie-toggle--disabled" for="cookie-necessary">
+                        <input type="checkbox" id="cookie-necessary" checked disabled
+                               aria-labelledby="cookie-label-necessary"
+                               aria-describedby="cookie-desc-necessary"
+                               role="switch"
+                               aria-checked="true">
+                        <span class="cookie-toggle-slider" aria-hidden="true"></span>
+                        <span class="sr-only">Необходими</span>
+                    </label>
+                </div>
+
+                
+                <div class="cookie-option">
+                    <div class="cookie-option-info">
+                        <span class="cookie-option-label" id="cookie-label-analytics">Аналитични</span>
+                        <span
+                            class="cookie-option-desc" id="cookie-desc-analytics">Помагат ни да разберем как посетителите използват сайта</span>
+                    </div>
+                    <label class="cookie-toggle" for="cookie-analytics">
+                        <input type="checkbox" id="cookie-analytics" checked
+                               aria-labelledby="cookie-label-analytics"
+                               aria-describedby="cookie-desc-analytics"
+                               role="switch">
+                        <span class="cookie-toggle-slider" aria-hidden="true"></span>
+                        <span class="sr-only">Аналитични</span>
+                    </label>
+                </div>
+
+                
+                <div class="cookie-option">
+                    <div class="cookie-option-info">
+                        <span class="cookie-option-label" id="cookie-label-marketing">Маркетинг</span>
+                        <span class="cookie-option-desc" id="cookie-desc-marketing">Персонализирани реклами и препоръки</span>
+                    </div>
+                    <label class="cookie-toggle" for="cookie-marketing">
+                        <input type="checkbox" id="cookie-marketing" checked
+                               aria-labelledby="cookie-label-marketing"
+                               aria-describedby="cookie-desc-marketing"
+                               role="switch">
+                        <span class="cookie-toggle-slider" aria-hidden="true"></span>
+                        <span class="sr-only">Маркетинг</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="cookie-consent-actions">
+                <button id="cookie-reject-all" type="button" class="cookie-btn cookie-btn--secondary">
+                    Само необходими
+                </button>
+                <button id="cookie-save-preferences" type="button" class="cookie-btn cookie-btn--outline">
+                    Запазете настройки
+                </button>
+                <button id="cookie-accept-all" type="button" class="cookie-btn cookie-btn--primary">
+                    Приеми всички
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+        
+    <script>
+        // Cards marked role="button" (checkout options) answer Enter but not
+        // Space, which a native button does. One handler for all of them.
+        document.addEventListener('keydown', function (e) {
+            if ((e.key === ' ' || e.key === 'Spacebar') && e.target instanceof Element
+                && e.target.matches('[role="button"][tabindex]:not(button):not(input):not(a)')) {
+                e.preventDefault();
+                e.target.click();
+            }
+        });
+    </script>
+
+        <script type="module" src="https://gladen.bg/build/assets/product-icons-CZ7TtNoh.js"></script><script type="module" src="https://gladen.bg/build/assets/product-BwhOFoLX.js"></script><script>
+    window.userStockSubscriptions = [];
+</script>
+            
+            <link rel="stylesheet" href="https://gladen.bg/build/assets/product-btf-BhxDGzBl.css" />        </body>
+</html>
